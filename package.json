@@ -1,0 +1,40 @@
+{
+  "name": "tecnicat",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:db": "node --env-file=.env.local --import tsx --test tests/database.integration.ts",
+    "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
+    "test:team-auth": "node --env-file=.env.local --import tsx --test tests/team-auth.integration.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "exceljs": "4.4.0",
+    "jspdf": "4.2.1",
+    "lucide-react": "0.562.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.6.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "@tailwindcss/postcss": "4.1.18",
+    "@types/node": "24.10.4",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "4.1.18",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

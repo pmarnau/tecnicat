@@ -1,0 +1,1 @@
+-- Use pnpm seed after configuring .env.local. No production users or known passwords are inserted automatically.
