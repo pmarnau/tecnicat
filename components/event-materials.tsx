@@ -1,21 +1,22 @@
 'use client';
+import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/lib/api-client';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {ImagePlus,FileText,ExternalLink,Upload,Link as LinkIcon} from 'lucide-react';
 import {browserDB} from '@/lib/supabase';
-type Material={link:string;scheduleName:string;infoName:string;hasSchedule:boolean;hasInfo:boolean;updatedAt:string};
+type Material={scheduleUrl?:string;infoUrl?:string;link:string;scheduleName:string;infoName:string;hasSchedule:boolean;hasInfo:boolean;updatedAt:string};
 const empty:Material={link:'',scheduleName:'',infoName:'',hasSchedule:false,hasInfo:false,updatedAt:''};
 export function EventMaterials({eventId,section,admin,demo}:{eventId:string;section:'Horaris'|'Info';admin:boolean;demo:boolean}){
  const [data,setData]=useState<Material>(empty),[link,setLink]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
  const dirty=useRef(false),active=useRef(true);
  const load=useCallback(async()=>{if(demo){setLoading(false);return;}const res=await fetch(`/api/event-materials?event=${eventId}`,{cache:'no-store'});const body=await res.json();if(!res.ok)throw Error(body.error);if(active.current){setData(body);if(!dirty.current)setLink(body.link);setLoading(false);}},[eventId,demo]);
- useEffect(()=>{active.current=true;void load().catch(e=>{if(active.current){setError(e.message);setLoading(false);}});if(demo)return()=>{active.current=false;};const db=browserDB(),channel=db.channel('materials-'+eventId).on('postgres_changes',{event:'*',schema:'public',table:'event_materials',filter:`event_id=eq.${eventId}`},()=>{void load().catch(e=>setError(e.message));}).subscribe();return()=>{active.current=false;void db.removeChannel(channel);};},[load,eventId,demo]);
+ useEffect(()=>{active.current=true;void load().catch(e=>{if(active.current){setError(e.message);setLoading(false);}});if(demo)return()=>{active.current=false;};const timer=setInterval(()=>{if(document.visibilityState==='visible')void load().catch(e=>setError(e.message));},60000);const db=browserDB(),channel=db.channel('materials-'+eventId).on('postgres_changes',{event:'*',schema:'public',table:'event_materials',filter:`event_id=eq.${eventId}`},()=>{void load().catch(e=>setError(e.message));}).subscribe();return()=>{active.current=false;clearInterval(timer);void db.removeChannel(channel);};},[load,eventId,demo]);
  async function save(kind:'link'|'schedule'|'info',file?:File){setBusy(true);setError('');setMessage('');try{
   if(demo)throw Error('Inicia sessió com a administrador per desar els materials.');
   const form=new FormData();form.set('event',eventId);form.set('kind',kind);if(file)form.set('file',file);else form.set('link',link);
   const res=await fetch('/api/event-materials',{method:'POST',body:form}),body=await res.json();if(!res.ok)throw Error(body.error);
   if(kind==='link')dirty.current=false;await load();setMessage(kind==='link'?'Enllaç desat.':'Fitxer pujat. Els entrenadors assignats ja el poden consultar.');
  }catch(e){setError((e as Error).message);}finally{setBusy(false);}}
- const fileUrl=(kind:string)=>`/api/event-materials?event=${eventId}&file=${kind}&v=${encodeURIComponent(data.updatedAt)}`;
+ const fileUrl=(kind:string)=>apiBase?(kind==='schedule'?data.scheduleUrl||'':data.infoUrl||''):`/api/event-materials?event=${eventId}&file=${kind}&v=${encodeURIComponent(data.updatedAt)}`;
  const uploader=(kind:'schedule'|'info')=><label className="material-upload"><Upload size={20}/><span>{busy?'Pujant…':kind==='schedule'?(data.hasSchedule?'Canviar la imatge':'Pujar la imatge dels horaris'):(data.hasInfo?'Canviar el PDF':'Pujar el PDF d’informació')}<small>{kind==='schedule'?'JPG, PNG o WebP':'PDF'} · màxim 10 MB</small></span><input aria-label={kind==='schedule'?'Imatge dels horaris':'PDF d’informació'} type="file" accept={kind==='schedule'?'image/jpeg,image/png,image/webp':'application/pdf'} disabled={busy||loading} onChange={e=>{const file=e.target.files?.[0];if(file)void save(kind,file);e.target.value='';}}/></label>;
  return <div className="event-materials">
  {error&&<p role="alert" className="error">{error}</p>}{message&&<p role="status" className="success">{message}</p>}

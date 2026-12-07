@@ -10,7 +10,9 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "test:db": "node --env-file=.env.local --import tsx --test tests/database.integration.ts",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
-    "test:team-auth": "node --env-file=.env.local --import tsx --test tests/team-auth.integration.ts"
+    "test:team-auth": "node --env-file=.env.local --import tsx --test tests/team-auth.integration.ts",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:edge": "node scripts/build-edge.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

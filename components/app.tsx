@@ -1,4 +1,5 @@
 "use client";
+import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/lib/api-client';
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
@@ -928,7 +929,7 @@ export default function App() {
               run(async () => {
                 const { error } = await browserDB().auth.signInWithOAuth({
                   provider: "google",
-                  options: { redirectTo: location.origin + "/auth/callback" },
+                  options: { redirectTo: location.origin + appPath("auth/callback/") },
                 });
                 if (error) throw error;
               })
@@ -1411,12 +1412,7 @@ export default function App() {
                 </select>
                 {(query || filter !== "todos" || sort !== "arrival") && <button className="secondary" onClick={() => {setSort("arrival");setFilter("todos");setQuery("");}}>Netejar filtres</button>}
                 {admin && (
-                  <a
-                    className="button secondary"
-                    href={`/api/export?event=${eventId}`}
-                  >
-                    Excel
-                  </a>
+                  <button className="secondary" onClick={()=>run(()=>downloadExport(eventId))}>Excel</button>
                 )}
                 {cashier && (
                   <button

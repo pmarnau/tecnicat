@@ -1,4 +1,5 @@
 "use client";
+import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/lib/api-client';
 import { useState } from 'react';
 import { Cloud, Upload, FileSpreadsheet, Check, ArrowLeft, RefreshCw, Search, ArrowRight } from 'lucide-react';
 import { browserDB } from '@/lib/supabase';
@@ -71,7 +72,7 @@ export function RegistrationImport({ eventId, eventName, savedLink, demo, autoSy
         {!selected && savedLink && <button className="import-existing secondary" disabled={busy} onClick={()=>importSelected({id:savedLink.form_id||savedLink.sheet_id,name:'Fitxer ja vinculat a aquesta tecnificació',mimeType:savedLink.form_id?'application/vnd.google-apps.form':'application/vnd.google-apps.spreadsheet'})}><RefreshCw size={18}/>Fer servir el fitxer ja vinculat</button>}
       </> : <label className="import-upload"><Upload size={30}/><strong>{upload?.name || 'Tria el fitxer de respostes'}</strong><span>Excel (.xlsx) o CSV · màxim 5 MB</span><input aria-label="Fitxer d’inscripcions" type="file" accept=".xlsx,.csv" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file) importSelected(undefined,file);}}/></label>}
       {title && <div className="import-selection"><Check size={19}/><span><small>Fitxer seleccionat</small><strong>{title}</strong></span></div>}
-      {error && mode==='google' && <a className="button secondary" href="/api/google/connect">Connectar el compte de Google</a>}
+      {error && mode==='google' && <button className="secondary" onClick={()=>connectGoogle().catch(e=>setError(e.message))}>Connectar el compte de Google</button>}
     </>}
     {step===2 && <div className="import-success" role="status" aria-live="polite"><div className="import-review-icon"><RefreshCw size={28} className="import-spinning"/></div><h3>Important les inscripcions…</h3><p>{title}</p><p>Comprovant les dades i actualitzant {eventName}. En acabar, s’obrirà el llistat.</p></div>}
     {step===3 && <div className="import-success"><div className="import-review-icon"><Check size={30}/></div><h3>Inscripcions importades</h3><p>{imported} inscripcions processades a <strong>{eventName}</strong>.</p>{mode==='google'&&<label className="check"><input type="checkbox" checked={autoSync} onChange={e=>onAutoSync(e.target.checked)}/>Actualitzar cada minut mentre aquesta tecnificació estigui oberta</label>}<div className="actions"><button onClick={onView}>Veure les inscripcions<ArrowRight size={17}/></button><button className="secondary" onClick={()=>{setStep(1);setError('');}}>Importar un altre fitxer</button></div></div>}

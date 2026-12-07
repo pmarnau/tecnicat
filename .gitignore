@@ -7,3 +7,6 @@ supabase/.temp
 backups/
 *.log
 .DS_Store
+.pages-src/
+.pages-out/
+supabase/functions/tecnicat-api/

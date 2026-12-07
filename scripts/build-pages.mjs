@@ -1,0 +1,12 @@
+import {cp,mkdir,readFile,writeFile,rm,symlink} from 'node:fs/promises';import {spawnSync} from 'node:child_process';import path from 'node:path';
+const stage='.pages-src';await rm(stage,{recursive:true,force:true});await mkdir(stage+'/app/auth/confirm',{recursive:true});
+for(const f of ['page.tsx','layout.tsx','globals.css'])await cp('app/'+f,stage+'/app/'+f);
+for(const f of ['page.tsx','layout.tsx'])await cp('app/auth/confirm/'+f,stage+'/app/auth/confirm/'+f);
+for(const d of ['components','lib'])await cp(d,stage+'/'+d,{recursive:true});
+for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.mjs'])await cp(f,stage+'/'+f);
+await symlink(path.resolve('node_modules'),stage+'/node_modules','dir');
+const config=JSON.parse(await readFile('public-config.json','utf8')),env={...process.env,...config};
+await writeFile(stage+'/next.config.ts',`export default {output:'export',basePath:${JSON.stringify(config.NEXT_PUBLIC_BASE_PATH)},trailingSlash:true,images:{unoptimized:true},poweredByHeader:false};`);
+await mkdir(stage+'/app/auth/callback',{recursive:true});await writeFile(stage+'/app/auth/callback/page.tsx',`'use client';import {useEffect} from 'react';import {browserDB} from '@/lib/supabase';import {appPath} from '@/lib/api-client';export default function Callback(){useEffect(()=>{const code=new URL(location.href).searchParams.get('code');if(code)browserDB().auth.exchangeCodeForSession(code).then(()=>location.assign(appPath('')));},[]);return <p>Iniciant sessió…</p>;}`);
+const result=spawnSync(process.execPath,[path.resolve('node_modules/next/dist/bin/next'),'build',stage,'--webpack'],{stdio:'inherit',env});if(result.status)process.exit(result.status);
+await writeFile(stage+'/out/.nojekyll','');await rm('.pages-out',{recursive:true,force:true});await cp(stage+'/out','.pages-out',{recursive:true});console.log('GitHub Pages preparat a .pages-out');

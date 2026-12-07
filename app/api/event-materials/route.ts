@@ -16,7 +16,9 @@ export async function GET(req:Request){try{
   const bytes=new Uint8Array(await download.data.arrayBuffer()),type=materialType(bytes,kind);
   return new Response(bytes,{headers:{...headers,'Content-Type':type.mime,'X-Content-Type-Options':'nosniff','Content-Disposition':`inline; filename="${kind==='info'?'informacio':'horaris'}.${type.extension}"`}});
  }
- return Response.json({link:data?.link_url||'',scheduleName:data?.schedule_name||'',infoName:data?.info_name||'',hasSchedule:!!data?.schedule_path,hasInfo:!!data?.info_path,updatedAt:data?.updated_at||''},{headers});
+ const signed=async(path:string|null|undefined)=>{if(!path)return '';const {data,error}=await db.storage.from('event-materials').createSignedUrl(path,120);if(error)throw error;return data.signedUrl;};
+ const [scheduleUrl,infoUrl]=await Promise.all([signed(data?.schedule_path),signed(data?.info_path)]);
+ return Response.json({scheduleUrl,infoUrl,link:data?.link_url||'',scheduleName:data?.schedule_name||'',infoName:data?.info_name||'',hasSchedule:!!data?.schedule_path,hasInfo:!!data?.info_path,updatedAt:data?.updated_at||''},{headers});
 }catch(e){return failure(e);}}
 export async function POST(req:Request){try{
  await sameOrigin();const {db,member}=await requireUser(true),form=await req.formData(),id=eventId(form.get('event')),kind=String(form.get('kind'));
