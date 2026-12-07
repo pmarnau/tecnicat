@@ -923,7 +923,7 @@ export default function App() {
             </label>
             <button disabled={busy}>Entrar</button>
           </form>
-          <button
+          {process.env.NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED === "true" && <button
             className="secondary"
             onClick={() =>
               run(async () => {
@@ -936,7 +936,7 @@ export default function App() {
             }
           >
             Entrar amb Google
-          </button>
+          </button>}
           {error && (
             <p role="alert" className="error">
               {error}

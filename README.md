@@ -41,7 +41,7 @@ Un canvi a `main` inicia la comprovació i publicació automàtica de la interf�
 
 `public-config.json` només conté la URL i clau publicable de Supabase i les adreces públiques de l’app. Les credencials de Google, la clau de xifratge i la configuració de servidor es mantenen xifrades a Supabase Vault, accessibles únicament al servidor. Mai s’han d’afegir a aquest fitxer ni al repositori.
 
-La connexió de Google requereix autoritzar a Google Cloud el retorn `https://ytmieczvvifgvzxvneki.supabase.co/functions/v1/tecnicat-api/api/google/callback`. Es conserva la clau de xifratge dels tokens existents. Les invitacions utilitzen el domini públic i el subdirectori de Pages.
+El retorn de Google Drive està autoritzat a Google Cloud: `https://ytmieczvvifgvzxvneki.supabase.co/functions/v1/tecnicat-api/api/google/callback`. Es conserva la clau de xifratge dels tokens existents. Les invitacions utilitzen el domini públic i el subdirectori de Pages.
 
 Es poden continuar gestionant les dades des de l’app. Els canvis de disseny o funcions es fan al codi i es publiquen amb el mateix enllaç. No cal donar accés a GitHub o Supabase als entrenadors.
 
