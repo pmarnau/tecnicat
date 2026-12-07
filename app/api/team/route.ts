@@ -17,6 +17,6 @@ export async function POST(req:Request){try{
  if(!events.length)throw Error('Selecciona almenys una tecnificació');
  const token=randomBytes(32).toString('base64url'),hash=createHash('sha256').update(token).digest('hex');
  const {error}=await db.rpc('create_coach_invitation',{p_hash:hash,p_events:events});if(error)throw error;
- const url=new URL('auth/confirm/',process.env.APP_URL!.replace(/\/?$/,'/'));url.hash=new URLSearchParams({invite:token}).toString();
+ const url=new URL(process.env.APP_URL!.replace(/\/?$/,'/'));url.hash=token;
  return Response.json({invitationUrl:url.toString()},{headers});
 }catch(e){return failure(e);}}

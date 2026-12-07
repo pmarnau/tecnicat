@@ -252,3 +252,10 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Fletxa explícita als desplegables d’apartat i any. Filtre anual alineat amb el dashboard i targetes de tecnificació amb imports agrupats, benefici destacat i quota per tècnic a tota l’amplada.
 - Anys calculats dinàmicament a partir de l’any explícit de l’edició en el nom, amb la data com a alternativa. Això conserva la data desada de l’edició 2025 i permet filtrar-la com a 2025; els nous anys apareixen sense configurar una llista fixa.
 - Prova del filtre amb edicions 2024, 2025, 2026 i dades copiades; TypeScript correcte.
+
+### Fitxes, PDF i invitacions — 7/12/2026
+- Fitxa de participant sense resum de preus ni historial de moviments. Dades segons l’ordre de `source_columns`, etiquetes catalanes dels camps coneguts i alternativa ordenada per als registres antics; metadades internes excloses.
+- Eliminats Excel i mode recepció de la barra de les inscripcions i pagaments en totes les amplades. Taula completa d’inscripcions sense alçada màxima ni desplaçament vertical interior.
+- PDF privat amb previsualització integrada oberta a la primera pàgina, mantenint l’enllaç per obrir-lo i els permisos de consulta existents.
+- Invitacions noves amb URL de l’arrel i token en el fragment; es conserven els 256 bits d’aleatorietat, hash al servidor, caducitat, assignacions i revocació. Es mantenen compatibles els enllaços anteriors. Textos d’ajuda retirats i confirmació «Enllaç creat.».
+- Proves d’ordre, traducció, exclusió de metadades, token curt/antic i rebuig de tokens invàlids correctes. TypeScript i compilació Pages correctes.

@@ -1436,7 +1436,7 @@ details li {
 .roster-caption { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin: 24px 0 18px; }
 .roster-caption h3 { margin: 0 0 7px; }
 .roster-caption p { margin: 0; max-width: 700px; font-size: 13px; color: #858777; line-height: 1.6; }
-.full-roster { max-height: 65vh; border: 1px solid #e6e9e1; border-radius: 12px; }
+.full-roster { max-height: none; border: 1px solid #e6e9e1; border-radius: 12px; }
 .full-roster table { width: max-content; min-width: 100%; }
 .full-roster th { position: sticky; top: 0; background: #f0f3ea; color: #535e44; z-index: 1; min-width: 170px; max-width: 240px; white-space: normal; font-size: 12px; line-height: 1.5; padding: 18px; }
 .full-roster td { padding: 17px 18px; min-width: 170px; max-width: 300px; vertical-align: middle; font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
@@ -1858,3 +1858,7 @@ details li {
   .general-balance-dashboard .balance-event td:last-child { padding:3px 0 0;display:flex;justify-content:space-between;align-items:center;background:none;font-size:12px;color:#71809a; }
   .general-balance-dashboard .balance-event td:last-child::before { margin:0; }
 }
+
+.material-pdf-preview { display:block;width:100%;height:min(75vh,850px);min-height:360px;border:1px solid #dfe5ef;border-radius:12px;background:#f2f4f8;margin:16px 0; }
+.participant-fields dd { overflow-wrap:anywhere;white-space:pre-wrap; }
+@media (max-width:760px) { .material-pdf-preview { height:65vh;min-height:320px; } }

@@ -1,5 +1,5 @@
 "use client";
-import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/lib/api-client';
+import {apiFetch as fetch,appPath,apiBase,connectGoogle} from '@/lib/api-client';
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
@@ -27,6 +27,7 @@ import {
 import dynamic from "next/dynamic";
 const BalanceChart=dynamic(()=>import("./balance-chart"),{ssr:false,loading:()=> <p role="status">Carregant el gràfic…</p>});
 import {EventMaterials} from "./event-materials";
+import {participantFields} from "@/lib/participant-fields";
 import {eventYear,eventYears} from "@/lib/event-year";
 import { browserDB, configured } from "@/lib/supabase";
 import {
@@ -1404,17 +1405,7 @@ export default function App() {
                   <option value="pending">Més import pendent</option>
                 </select>
                 {(query || filter !== "todos" || sort !== "arrival") && <button className="secondary" onClick={() => {setSort("arrival");setFilter("todos");setQuery("");}}>Netejar filtres</button>}
-                {admin && (
-                  <button className="secondary desktop-roster-action" onClick={()=>run(()=>downloadExport(eventId))}>Excel</button>
-                )}
-                {cashier && (
-                  <button
-                    className="secondary desktop-roster-action"
-                    onClick={() => setReception(!reception)}
-                  >
-                    {reception ? "Vista completa" : "Mode recepció"}
-                  </button>
-                )}
+
               </div>
               <div className="roster-summary">
                 <span>{visibleRegs.length} inscripcions</span>
@@ -2134,35 +2125,12 @@ export default function App() {
                 {error}
               </p>
             )}
-            {cashier && (
-              <p>
-                Original {euro(detail.original_cents)} · Descomptes{" "}
-                {euro(detail.discount_cents)} · Final {euro(detail.due_cents)}
-              </p>
-            )}
             {admin && sensitive && (
-              <dl>
-                {Object.entries(sensitive).map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{personalLabel[k] || k}</dt>
-                    <dd>{String(v)}</dd>
-                  </div>
+              <dl className="participant-fields">
+                {participantFields(detail,sensitive).map(({label,value},index) => (
+                  <div key={index}><dt>{label}</dt><dd>{value || '—'}</dd></div>
                 ))}
               </dl>
-            )}
-            {cashier && (
-              <>
-                <h3>Historial de moviments</h3>
-                {payments
-                  .filter((p) => p.registration_id === detail.id)
-                  .map((p) => (
-                    <p key={p.id}>
-                      {new Date(p.created_at).toLocaleString("ca-ES")} ·{" "}
-                      {euro(p.amount_cents)} ·{" "}
-                      {methodLabel[p.method] || p.method} · {p.reason}
-                    </p>
-                  ))}
-              </>
             )}
             <h3>Absència</h3>
             <p>
