@@ -401,6 +401,14 @@ tècnics|técnicos
 Última importació:|Última importación:
 Últims canvis|Últimos cambios
 Idioma|Idioma
+Fotocòpia de la fitxa federativa del patinador o patinadora.|Fotocopia de la ficha federativa del patinador o patinadora.
+Pren habitualment algun tipus de medicació o tractament?|¿Toma habitualmente algún tipo de medicación o tratamiento?
+Si es que sí, hi ha alguna cosa que haguem de tenir en compte?|En caso afirmativo, ¿hay algo que debamos tener en cuenta?
+Altres observacions a tenir en compte.|Otras observaciones a tener en cuenta.
+Declaro que totes les dades introduïdes en aquest formulari d’inscripció són certes i autoritzo la participació del patinador o patinadora en totes les activitats programades durant la tecnificació.|Declaro que todos los datos introducidos en este formulario de inscripción son ciertos y autorizo la participación del patinador o patinadora en todas las actividades programadas durante la tecnificación.
+Autoritzo que la imatge del patinador o patinadora pugui aparèixer a les xarxes socials amb la finalitat de difondre les activitats.|Autorizo que la imagen del patinador o patinadora pueda aparecer en las redes sociales con la finalidad de difundir las actividades.
+En acabar, s’obrirà el llistat.|Al terminar, se abrirá el listado.
+No s’aplica a totes les inscrites.|No se aplica a todas las inscritas.
 Germans|Hermanos
 Altres|Otros
 Modalitat|Modalidad
@@ -436,7 +444,21 @@ export function translateText(value:string,language:Language):string{
  if(key.startsWith('Veure el títol complet: '))return value.replace(key,'Ver el título completo: '+translateText(key.slice('Veure el títol complet: '.length),language));
  if(/^\d+(?:[,.]\d+)? hores$/.test(key))return value.replace('hores','horas');
 
+ if(key.startsWith('Autoritzo el patinador o patinadora a participar en')){
+  const clauses:Record<string,string>={
+   'Autoritzo el patinador o patinadora a participar en':'Autorizo al patinador o patinadora a participar en',
+   'que tindrà lloc a':'que tendrá lugar en',
+   'així com en totes les activitats programades i en els desplaçaments necessaris per dur-les a terme.':'así como en todas las actividades programadas y en los desplazamientos necesarios para realizarlas.',
+   'Declaro que no pateix cap malaltia ni discapacitat física o psíquica que li impedeixi participar amb normalitat en el desenvolupament del campus, i renuncio expressament a exigir cap responsabilitat per les possibles lesions que es puguin produir com a conseqüència de la pràctica ordinària de les activitats pròpies de la tecnificació.':'Declaro que no padece ninguna enfermedad ni discapacidad física o psíquica que le impida participar con normalidad en el desarrollo del campus, y renuncio expresamente a exigir responsabilidad alguna por las posibles lesiones que se puedan producir como consecuencia de la práctica ordinaria de las actividades propias de la tecnificación.',
+   'Si el patinador o patinadora està federat, en cas d’accident haurà d’adreçar-se a la mútua de la federació corresponent.':'Si el patinador o patinadora está federado, en caso de accidente deberá dirigirse a la mutua de la federación correspondiente.',
+   'Aquesta autorització s’estén a les decisions medicoquirúrgiques que, en cas d’extrema urgència i quan no sigui possible fer una consulta prèvia, sigui necessari adoptar sota la prescripció facultativa adequada.':'Esta autorización se extiende a las decisiones médico-quirúrgicas que, en caso de extrema urgencia y cuando no sea posible realizar una consulta previa, sea necesario adoptar bajo la prescripción facultativa adecuada.'
+  };
+  let result=value;for(const [ca,es] of Object.entries(clauses))result=result.replaceAll(ca,es);return result;
+ }
  const patterns:[RegExp,string][]=[
+ [/^(\d+) inscripció$/,'$1 inscripción'],[/^(\d+) inscripcions$/,'$1 inscripciones'],
+ [/^(\d+) moviments pendents de confirmar\.$/,'$1 movimientos pendientes de confirmar.'],
+
  [/^Repartiment entre 1 tècnic$/,'Reparto entre 1 técnico'],[/^Repartiment entre (\d+) tècnics$/,'Reparto entre $1 técnicos'],[/^Nivell (.+)$/,'Nivel $1'],
  [/^Veure el títol complet: (.+)$/,'Ver el título completo: $1'],[/^No s’han pogut carregar les dades privades: (.+)$/,'No se han podido cargar los datos privados: $1'],
  [/^Marcar absent a (.+)$/,'Marcar ausente a $1'],[/^Desfer absència de (.+)$/,'Deshacer ausencia de $1'],
