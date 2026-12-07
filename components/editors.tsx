@@ -1,4 +1,6 @@
 "use client";
+import {localize,useLanguage,languageLocale,translate,LanguageSwitch} from '@/components/language';
+
 export function MappingEditor({
   value,
   onChange,
@@ -8,6 +10,8 @@ export function MappingEditor({
   onChange: (s: string) => void;
   questions?: { id: string; title: string }[];
 }) {
+ useLanguage();
+
   let m: Record<string, string> = {};
   try {
     m = JSON.parse(value);
@@ -25,7 +29,7 @@ export function MappingEditor({
     birth: "Data de naixement",
     consent: "Autoritzacions",
   };
-  return (
+  return localize((
     <div className="form-grid">
       {Object.entries(labels).map(([k, label]) => (
         <label key={k}>
@@ -54,7 +58,7 @@ export function MappingEditor({
         </label>
       ))}
     </div>
-  );
+  ));
 }
 export function PricingEditor({
   value,
@@ -63,13 +67,15 @@ export function PricingEditor({
   value: string;
   onChange: (s: string) => void;
 }) {
+ useLanguage();
+
   let p: any = { mode: "fixed" };
   try {
     p = JSON.parse(value);
   } catch {}
   const set = (key: string, v: any) =>
     onChange(JSON.stringify({ ...p, [key]: v }));
-  return (
+  return localize((
     <div>
       <label>
         Tipus de tarifa
@@ -151,5 +157,5 @@ export function PricingEditor({
         </div>
       ))}
     </div>
-  );
+  ));
 }

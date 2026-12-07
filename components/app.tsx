@@ -1,4 +1,6 @@
 "use client";
+import {localize,useLanguage,languageLocale,translate,LanguageSwitch} from '@/components/language';
+
 import {apiFetch as fetch,appPath,apiBase,connectGoogle} from '@/lib/api-client';
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -133,6 +135,10 @@ const blankEvent = {
   pricing: '{"mode":"fixed"}',
 };
 export default function App() {
+ const [profileName,setProfileName]=useState("");
+
+ useLanguage();
+
   const [tab, setTab] = useState("Tecnificacions"),
     [mobile, setMobile] = useState(false),
     [reception, setReception] = useState(false),
@@ -295,6 +301,7 @@ export default function App() {
       data: { user },
     } = await db.auth.getUser();
     setUid(user?.id || "");
+    setProfileName(typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "");
     if (!user) {
       setReady(true);
       return;
@@ -870,15 +877,15 @@ export default function App() {
     return()=>{document.body.style.overflow=before;window.removeEventListener('keydown',escape);};
   },[mobile,editEvent,payReg,detail,discountReg,deleteReg]);
   if (!ready)
-    return (
+    return localize((
       <main className="login">
         <p>Carregant TECNICAT…</p>
       </main>
-    );
+    ));
   if (!demo && !uid)
-    return (
+    return localize((
       <main className="login">
-        <div className="login-card">
+        <div className="login-card"><LanguageSwitch/>
           <p className="eyebrow">GESTIÓ DE TECNIFICACIONS</p>
           <h1>Accés a TECNICAT</h1>
           <p>
@@ -938,8 +945,8 @@ export default function App() {
           )}
         </div>
       </main>
-    );
-  return (
+    ));
+  return localize((
     <div className={`shell ${reception ? "reception" : ""}`}>
       {mobile&&<button className="mobile-menu-shade" aria-label="Tancar el menú" onClick={()=>setMobile(false)}/>}
       <aside className={mobile ? "open" : ""}>
@@ -983,8 +990,7 @@ export default function App() {
                 <span>
                   {event.name}
                   <small>
-                    {new Date(event.date + "T12:00:00").toLocaleDateString(
-                      "ca-ES",
+                    {new Date(event.date + "T12:00:00").toLocaleDateString(languageLocale(),
                       { day: "numeric", month: "short", year: "numeric" },
                     )}
                   </small>
@@ -1010,7 +1016,7 @@ export default function App() {
             </button>
           )}
         </nav>
-        <div className="sidebar-bottom">
+        <div className="sidebar-bottom"><LanguageSwitch/>
           {admin && (
             <button
               className="settings-link"
@@ -1036,7 +1042,7 @@ export default function App() {
                     ? "Administració"
                     : cashier
                       ? "Recepció"
-                      : "Entrenador"}
+                      : profileName ? <span translate="no">{profileName}</span> : "Entrenador"}
               </strong>
               <small>{demo ? "Dades fictícies" : member?.role}</small>
             </div>
@@ -1119,7 +1125,7 @@ export default function App() {
                     onClick={() => {
                       if (
                         confirm(
-                          "Descartar aquest intent local no anul·la cap cobrament confirmat. Has revisat l’historial?",
+                          translate("Descartar aquest intent local no anul·la cap cobrament confirmat. Has revisat l’historial?"),
                         )
                       )
                         run(() =>
@@ -1150,8 +1156,7 @@ export default function App() {
               </h1>
               {insideEvent && selected && (
                 <p>
-                  {new Date(selected.date + "T12:00:00").toLocaleDateString(
-                    "ca-ES",
+                  {new Date(selected.date + "T12:00:00").toLocaleDateString(languageLocale(),
                     { day: "numeric", month: "long", year: "numeric" },
                   )}{" "}
                   · {selected.location}
@@ -1174,7 +1179,7 @@ export default function App() {
                     : "Actualització automàtica aturada"}
                 {link.last_sync
                   ? " · Última importació: " +
-                    new Date(link.last_sync).toLocaleTimeString("ca-ES")
+                    new Date(link.last_sync).toLocaleTimeString(languageLocale())
                   : ""}
               </span>
               {syncError && (
@@ -1232,8 +1237,7 @@ export default function App() {
                   <span>
                     <strong>{event.name}</strong>
                     <small>
-                      {new Date(event.date + "T12:00:00").toLocaleDateString(
-                        "ca-ES",
+                      {new Date(event.date + "T12:00:00").toLocaleDateString(languageLocale(),
                         { day: "numeric", month: "long", year: "numeric" },
                       )}{" "}
                       · {event.location}
@@ -1820,7 +1824,7 @@ export default function App() {
               {!audit.length&&<p>Encara no hi ha canvis d’accés ni entrades registrades.</p>}
               {audit.map((a) => (
                 <p key={a.id}>
-                  {new Date(a.created_at).toLocaleString("ca-ES")} · {a.description}
+                  {new Date(a.created_at).toLocaleString(languageLocale())} · {a.description}
                 </p>
               ))}
               </details>
@@ -1925,9 +1929,9 @@ export default function App() {
                 <div className="full event-schedule">
                   <div className="form-grid">{(["start","end"] as const).map(key => {
                     const timetable=parseSchedule(eventForm.time);
-                    return <label key={key}>{key==="start"?"Hora d’inici":"Hora de final"}<select required value={timetable[key]} onChange={e=>setEventForm({...eventForm,time:key==="start"?`${e.target.value} — ${timetable.end}`:`${timetable.start} — ${e.target.value}`})}><option value="">Tria l’hora</option>{timeOptions.map(time=><option key={time}>{time}</option>)}</select></label>;
+                    return localize(<label key={key}>{key==="start"?"Hora d’inici":"Hora de final"}<select required value={timetable[key]} onChange={e=>setEventForm({...eventForm,time:key==="start"?`${e.target.value} — ${timetable.end}`:`${timetable.start} — ${e.target.value}`})}><option value="">Tria l’hora</option>{timeOptions.map(time=><option key={time}>{time}</option>)}</select></label>);
                   })}</div>
-                  <p className="schedule-duration">Durada: <strong>{(()=>{const t=parseSchedule(eventForm.time);const hours=scheduleHours(t.start,t.end);return hours===null?"—":`${hours.toLocaleString("ca-ES")} hores`;})()}</strong></p>
+                  <p className="schedule-duration">Durada: <strong>{(()=>{const t=parseSchedule(eventForm.time);const hours=scheduleHours(t.start,t.end);return hours===null?"—":`${hours.toLocaleString(languageLocale())} hores`;})()}</strong></p>
                 </div>
                 <div className="full"><SimplePricing price={eventForm.price} onPrice={price=>setEventForm({...eventForm,price})} value={eventForm.pricing} onChange={pricing=>setEventForm({...eventForm,pricing})}/></div>
               </div>
@@ -2107,7 +2111,7 @@ export default function App() {
             aria-label="Fitxa de la participant"
           >
             <div className="section-title">
-              <h2>{detail.name}</h2>
+              <h2 translate="no">{detail.name}</h2>
               <button
                 className="icon"
                 aria-label="Tancar"
@@ -2127,7 +2131,7 @@ export default function App() {
             {admin && sensitive && (
               <dl className="participant-fields">
                 {participantFields(detail,sensitive).map(({label,value},index) => (
-                  <div key={index}><dt>{label}</dt><dd>{value || '—'}</dd></div>
+                  <div key={index}><dt>{label}</dt><dd translate="no">{value || '—'}</dd></div>
                 ))}
               </dl>
             )}
@@ -2190,5 +2194,5 @@ export default function App() {
         </div>
       )}
     </div>
-  );
+  ));
 }

@@ -31,6 +31,7 @@ export async function POST(req:Request){
   if(!entry.data.accepted){const {error}=await service.rpc('claim_passwordless_coach_link',{p_hash:hash,p_user:userId,p_username:username,p_name:name});if(error)throw error;redeemed=true;}
   // Recheck revocation and live membership before issuing any browser session.
   const current=await service.rpc('coach_link_entry',{p_hash:hash});if(current.error||current.data?.user_id!==userId)throw current.error||Error('L’enllaç ja no és vàlid');
+  const profile=await service.auth.admin.updateUserById(userId,{user_metadata:{full_name:current.data.name||name}});if(profile.error)throw Error('No s’ha pogut preparar el perfil. Torna-ho a intentar.');
   const db=await serverDB();const session=await db.auth.setSession({access_token:signed.data.session.access_token,refresh_token:signed.data.session.refresh_token});if(session.error)throw Error('Torna a obrir l’enllaç d’invitació per entrar.');
   return Response.json({ok:true},{headers:{'Cache-Control':'no-store'}});
  }catch(e){if(created&&!redeemed)await service.auth.admin.deleteUser(created);return failure(e);}

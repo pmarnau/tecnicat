@@ -260,3 +260,9 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Invitacions noves amb URL de l’arrel i token en el fragment; es conserven els 256 bits d’aleatorietat, hash al servidor, caducitat, assignacions i revocació. Es mantenen compatibles els enllaços anteriors. Textos d’ajuda retirats i confirmació «Enllaç creat.».
 - Proves d’ordre, traducció, exclusió de metadades, token curt/antic i rebuig de tokens invàlids correctes. TypeScript i compilació Pages correctes.
 - La comprovació real va detectar que el visor PDF natiu del navegador quedava en blanc. Substituït per un canvas de la primera pàgina amb PDF.js de Mozilla 6.5.438, carregat només quan s’obre Info. Worker, fonts i descodificadors servits des de la mateixa web, amb versió fixada al lockfile. No s’envien documents a cap visor extern. Compilació estàtica correcta.
+
+### Català, castellà i nom de l’entrenador — 7/12/2026
+- Selector Català/Castellano al menú lateral de tots els rols i a l’entrada normal i d’invitació. Català inicial, preferència desada per dispositiu i compartida entre pestanyes del mateix navegador.
+- Localització de la presentació React (textos, etiquetes, accessibilitat, placeholders, estats i dates), sense modificar els valors de formulari, identificadors ni dades desades. Els noms i les respostes personals es conserven. Els desplegables mantenen els valors originals en canviar idioma.
+- Perfil d’entrenador amb el nom i cognoms introduïts a la invitació. Noms existents recuperats dels perfils de l’equip; metadades de nom només per presentar el perfil, mai per decidir permisos.
+- TypeScript, compilació estàtica i proves de traducció, canvi de tornada al català, dades personals, valors de formulari i handlers correctes.

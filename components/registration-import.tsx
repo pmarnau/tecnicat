@@ -1,4 +1,6 @@
 "use client";
+import {localize,useLanguage,languageLocale,translate,LanguageSwitch} from '@/components/language';
+
 import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/lib/api-client';
 import { useState } from 'react';
 import { Cloud, Upload, FileSpreadsheet, Check, ArrowLeft, RefreshCw, Search, ArrowRight } from 'lucide-react';
@@ -10,6 +12,8 @@ export function RegistrationImport({ eventId, eventName, savedLink, demo, autoSy
   eventId: string; eventName: string; savedLink: any; demo: boolean; autoSync: boolean;
   onAutoSync: (value: boolean) => void; onDone: () => Promise<void>; onView: () => void;
 }) {
+ useLanguage();
+
   const [step, setStep] = useState(1), [mode, setMode] = useState<'google'|'local'>('google');
   const [files, setFiles] = useState<Resource[]>([]), [search, setSearch] = useState(''), [folder, setFolder] = useState(''), [nextPage, setNextPage] = useState('');
   const [selected, setSelected] = useState<Resource|null>(null), [upload, setUpload] = useState<File|null>(null);
@@ -60,7 +64,7 @@ export function RegistrationImport({ eventId, eventName, savedLink, demo, autoSy
       setImported(result.imported); setStep(3); await onDone(); onView();
     });
   }
-  return <section className="panel import-wizard" aria-label="Importar inscripcions">
+  return localize(<section className="panel import-wizard" aria-label="Importar inscripcions">
     <header className="import-heading"><div className="import-symbol"><FileSpreadsheet size={28}/></div><div><h2>Importar inscripcions</h2><p>{eventName}</p></div></header>
     {error && <div role="alert" className="error import-error">{error}</div>}
     {step===1 && <>
@@ -77,5 +81,5 @@ export function RegistrationImport({ eventId, eventName, savedLink, demo, autoSy
     {step===2 && <div className="import-success" role="status" aria-live="polite"><div className="import-review-icon"><RefreshCw size={28} className="import-spinning"/></div><h3>Important les inscripcions…</h3><p>{title}</p><p>Comprovant les dades i actualitzant {eventName}. En acabar, s’obrirà el llistat.</p></div>}
     {step===3 && <div className="import-success"><div className="import-review-icon"><Check size={30}/></div><h3>Inscripcions importades</h3><p>{imported} inscripcions processades a <strong>{eventName}</strong>.</p>{mode==='google'&&<label className="check"><input type="checkbox" checked={autoSync} onChange={e=>onAutoSync(e.target.checked)}/>Actualitzar cada minut mentre aquesta tecnificació estigui oberta</label>}<div className="actions"><button onClick={onView}>Veure les inscripcions<ArrowRight size={17}/></button><button className="secondary" onClick={()=>{setStep(1);setError('');}}>Importar un altre fitxer</button></div></div>}
 
-  </section>;
+  </section>);
 }

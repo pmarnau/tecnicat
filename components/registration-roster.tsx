@@ -1,4 +1,6 @@
 "use client";
+import {localize,useLanguage,languageLocale,translate,LanguageSwitch} from '@/components/language';
+
 import { useEffect, useRef, useState } from 'react';
 import { FileCheck2, ExternalLink, Check } from 'lucide-react';
 import { browserDB } from '@/lib/supabase';
@@ -20,6 +22,8 @@ const fallback = [
 export function RegistrationRoster({eventId, rows, sort, isAbsent, onAbsent, onDetail, onContextMenu, readOnly=false, busy}: {
  readOnly?:boolean; onContextMenu?:(e:React.MouseEvent,r:Reg)=>void; eventId:string; rows:Reg[]; sort:string; isAbsent:(id:string)=>boolean; onAbsent:(r:Reg)=>void; onDetail:(r:Reg)=>void; busy:boolean;
 }) {
+ useLanguage();
+
  const [headerText,setHeaderText]=useState('');
  const headerDialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{
@@ -45,16 +49,16 @@ export function RegistrationRoster({eventId, rows, sort, isAbsent, onAbsent, onD
    return key==='name'?r.name:key==='modality'?r.modality:String(data[key||'']||'');
  }
  function cell(v:string,title:string,r:Reg) {
-  if(/nom complet del patinador|nombre completo del patinador|full name/i.test(title)) return readOnly ? <strong>{v||r.name}</strong> : <button className="roster-name" onClick={()=>{if(!readOnly)onDetail(r);}}><strong>{v||r.name}</strong></button>;
+  if(/nom complet del patinador|nombre completo del patinador|full name/i.test(title)) return localize(readOnly ? <strong>{v||r.name}</strong> : <button className="roster-name" onClick={()=>{if(!readOnly)onDetail(r);}}><strong>{v||r.name}</strong></button>);
   if(/fitxa federativa|ficha federativa/i.test(title)) {
    const urls=v.split('; ').filter(s=>/^https:\/\/(drive\.google\.com|docs\.google\.com)\//.test(s));
-   return urls.length ? <div className="roster-documents">{urls.map(url=><a href={url} key={url} target="_blank" rel="noopener noreferrer"><FileCheck2 size={15}/>Veure fitxa<ExternalLink size={12}/></a>)}</div> : <span className="roster-muted">{v||'Pendent de lliurar'}</span>;
+   return localize(urls.length ? <div className="roster-documents">{urls.map(url=><a href={url} key={url} target="_blank" rel="noopener noreferrer"><FileCheck2 size={15}/>Veure fitxa<ExternalLink size={12}/></a>)}</div> : <span className="roster-muted">{v||'Pendent de lliurar'}</span>);
   }
-  if(/^(sí|si|sí autoritzo|si autorizo|no)$/i.test(v.trim())) return <span className={'roster-answer '+(/^no$/i.test(v.trim())?'negative':'positive')}>{!/^no$/i.test(v.trim())&&<Check size={12}/>} {v}</span>;
-  if(/nivell|nivel|level/i.test(title)&&v) return <span className="roster-level">{v}</span>;
-  return <span className={/observacion|medicaci|declaro|autoritzo/i.test(title)?'roster-long':''}>{v||<span className="roster-muted">—</span>}</span>;
+  if(/^(sí|si|sí autoritzo|si autorizo|no)$/i.test(v.trim())) return localize(<span className={'roster-answer '+(/^no$/i.test(v.trim())?'negative':'positive')}>{!/^no$/i.test(v.trim())&&<Check size={12}/>} {v}</span>);
+  if(/nivell|nivel|level/i.test(title)&&v) return localize(<span className="roster-level">{v}</span>);
+  return localize(<span className={/observacion|medicaci|declaro|autoritzo/i.test(title)?'roster-long':''}>{v||<span className="roster-muted">—</span>}</span>);
  }
- return <>
+ return localize(<>
    <dialog ref={headerDialog} className="roster-header-dialog" aria-labelledby="roster-header-title" onCancel={()=>setHeaderText('')} onClose={()=>setHeaderText('')} onClick={e=>{if(e.target===e.currentTarget)setHeaderText('');}}>
     <h3 id="roster-header-title">Títol de la columna</h3>
     <p>{headerText}</p>
@@ -74,5 +78,5 @@ export function RegistrationRoster({eventId, rows, sort, isAbsent, onAbsent, onD
     </details>)}
    </div>
    {!rows.length&&!loading&&<p className="empty">Encara no hi ha inscripcions. Importa el full per veure-les aquí.</p>}
- </>;
+ </>);
 }

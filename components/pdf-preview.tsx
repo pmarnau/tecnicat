@@ -1,7 +1,11 @@
 'use client';
+import {localize,useLanguage,languageLocale,translate,LanguageSwitch} from '@/components/language';
+
 import {useEffect,useRef,useState} from 'react';
 import {appPath} from '@/lib/api-client';
 export function PdfPreview({src}:{src:string}){
+ useLanguage();
+
  const canvas=useRef<HTMLCanvasElement>(null),[loading,setLoading]=useState(true),[error,setError]=useState('');
  const file=src.split('?')[0];
  useEffect(()=>{
@@ -18,5 +22,5 @@ export function PdfPreview({src}:{src:string}){
   })().catch(()=>{if(!disposed){setError('No s’ha pogut carregar la vista prèvia. Pots obrir el PDF amb el botó de sota.');setLoading(false);}});
   return()=>{disposed=true;void task?.destroy();};
  },[file]);
- return <div className="material-pdf-preview">{loading&&<p role="status">Carregant la primera pàgina…</p>}{error&&<p role="alert">{error}</p>}<canvas ref={canvas} hidden={loading||!!error} role="img" aria-label="Primera pàgina del PDF d’informació"/></div>;
+ return localize(<div className="material-pdf-preview">{loading&&<p role="status">Carregant la primera pàgina…</p>}{error&&<p role="alert">{error}</p>}<canvas ref={canvas} hidden={loading||!!error} role="img" aria-label="Primera pàgina del PDF d’informació"/></div>);
 }
