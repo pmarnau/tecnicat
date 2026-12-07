@@ -1,8 +1,9 @@
 import {cp,mkdir,readFile,writeFile,rm,symlink} from 'node:fs/promises';import {spawnSync} from 'node:child_process';import path from 'node:path';
+await import('./prepare-pdf.mjs');
 const stage='.pages-src';await rm(stage,{recursive:true,force:true});await mkdir(stage+'/app/auth/confirm',{recursive:true});
 for(const f of ['page.tsx','layout.tsx','globals.css'])await cp('app/'+f,stage+'/app/'+f);
 for(const f of ['page.tsx','layout.tsx'])await cp('app/auth/confirm/'+f,stage+'/app/auth/confirm/'+f);
-for(const d of ['components','lib'])await cp(d,stage+'/'+d,{recursive:true});
+for(const d of ['components','lib','public'])await cp(d,stage+'/'+d,{recursive:true});
 for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.mjs'])await cp(f,stage+'/'+f);
 await symlink(path.resolve('node_modules'),stage+'/node_modules','dir');
 const config=JSON.parse(await readFile('public-config.json','utf8')),env={...process.env,...config};

@@ -1862,3 +1862,8 @@ details li {
 .material-pdf-preview { display:block;width:100%;height:min(75vh,850px);min-height:360px;border:1px solid #dfe5ef;border-radius:12px;background:#f2f4f8;margin:16px 0; }
 .participant-fields dd { overflow-wrap:anywhere;white-space:pre-wrap; }
 @media (max-width:760px) { .material-pdf-preview { height:65vh;min-height:320px; } }
+
+.material-pdf-preview { height:auto;min-height:0;padding:12px;background:#edf0f6; }
+.material-pdf-preview canvas { display:block;width:100%;height:auto;background:white;box-shadow:0 2px 12px #17243f18; }
+.material-pdf-preview canvas[hidden] { display:none; }
+.material-pdf-preview p { text-align:center;padding:24px;color:#687b97; }

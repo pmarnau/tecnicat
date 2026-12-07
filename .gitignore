@@ -10,3 +10,5 @@ backups/
 .pages-src/
 .pages-out/
 supabase/functions/tecnicat-api/
+
+public/pdfjs/
