@@ -1777,7 +1777,6 @@ export default function App() {
           {selected && tab === "Balanç econòmic" && coach && <><section className="panel">
             <h2>Detall del balanç</h2>
             <dl className="finance-readonly">{balanceDetails.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            <p className="muted">Accés d’entrenador · Només consulta</p>
           </section><CashChange event={selected} balance={b} count={technicians} readOnly onSaved={async()=>{}}/></>}
           {selected && tab === "Balanç econòmic" && admin && (
             <>
