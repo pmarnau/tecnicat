@@ -1820,3 +1820,7 @@ details li {
  .material-panel>.button { width:100%; }
  .material-empty { padding:28px 14px; }
 }
+
+/* Five economic indicators, matching the same order on desktop and mobile. */
+@media (min-width: 1201px) { .metric-grid.six-metrics.five-metrics { grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible; } }
+@media (max-width: 760px) { .metric-grid.five-metrics .metric:last-child { grid-column:1 / -1; } }

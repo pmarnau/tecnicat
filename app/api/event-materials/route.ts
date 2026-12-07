@@ -27,7 +27,7 @@ export async function POST(req:Request){try{
   const {error}=await db.rpc('save_event_material',{p_event:id,p_kind:kind,p_value:materialLink(String(form.get('link')||'')),p_name:''});if(error)throw error;
  }else{
   if(kind!=='schedule'&&kind!=='info')throw Error('Material no vàlid');
-  const file=form.get('file');if(!(file instanceof File)||!file.size||file.size>10000000)throw Error('Selecciona un fitxer de fins a 10 MB');
+  const file=form.get('file');if(!(file instanceof File)||!file.size)throw Error('Selecciona un fitxer vàlid i no buit');
   const bytes=new Uint8Array(await file.arrayBuffer()),type=materialType(bytes,kind),path=`${member.org_id}/${id}/${kind}/${randomUUID()}.${type.extension}`;
   const upload=await db.storage.from('event-materials').upload(path,bytes,{contentType:type.mime,upsert:false});if(upload.error)throw upload.error;
   const saved=await db.rpc('save_event_material',{p_event:id,p_kind:kind,p_value:path,p_name:file.name.slice(0,200)});

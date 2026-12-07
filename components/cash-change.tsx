@@ -12,7 +12,7 @@ export function CashChange({event,readOnly=false,onSaved}:{event:CashEvent;balan
   original.current=note;await onSaved();
  }catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  return <section className="panel cash-change"><h2>Canvi aportat</h2>
- {readOnly?<p className="change-note">{note||'No hi ha cap aportació anotada.'}</p>:<label>Qui aporta canvi i quina quantitat?<textarea maxLength={4000} rows={3} disabled={busy} value={note} placeholder={'Arnau: 30 €\nAnna: 15 €'} onChange={e=>setNote(e.target.value)} onBlur={()=>void save()}/></label>}
+ {readOnly?<p className="change-note">{note||'No hi ha cap aportació anotada.'}</p>:<label>Qui aporta canvi i quina quantitat?<textarea maxLength={4000} rows={3} disabled={busy} value={note} onChange={e=>setNote(e.target.value)} onBlur={()=>void save()}/></label>}
  {busy&&<small role="status">Desant…</small>}{error&&<p role="alert" className="error">{error} <button className="secondary" onClick={()=>void save()}>Torna-ho a provar</button></p>}
  </section>;
 }

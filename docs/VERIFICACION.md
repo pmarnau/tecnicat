@@ -239,3 +239,10 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Els materials utilitzen enllaços signats de 120 segons generats després de comprovar els permisos, renovats mentre la pantalla està oberta. El bucket continua privat.
 - Advisors: cap avís nou; les taules internes estan deliberadament tancades amb RLS sense polítiques de client. Continua l’avís preexistent de protecció de contrasenyes filtrades desactivada.
 - Comprovació visual a la URL pública: entrada i sortida d’un administrador fictici, navegació al balanç i vista de 390 px amb amplada del document de 390 px. Compte i tecnificació de prova eliminats. Retorn de Google Drive publicat i desat a Google Cloud; entrada Google d’administració oculta perquè el proveïdor no està habilitat.
+
+### Materials i resum econòmic — 7/12/2026
+- Eliminada la restricció pròpia de 10 MB del servidor i del bucket privat `event-materials` (`file_size_limit=null`); continua aplicant-se el límit global del pla de Supabase (50 MB en Free). Es conserven la validació del tipus real i els permisos de lectura i escriptura.
+- Pujada HTTP comprovada de PNG i PDF de més de 12 MB cadascun, lectura del tècnic i denegació d’edició i d’accés retirat. Fitxers ficticis eliminats.
+- Resum econòmic amb cinc indicadors: ingressos previstos, ingressos reals, despeses, benefici i benefici per tècnic. El benefici continua calculant-se amb els cobraments nets menys les despeses; repartiment segons els entrenadors de la tecnificació.
+- Camp de canvi sense text d’exemple. Cinc targetes en una fila a ordinador; al mòbil, dues columnes i el benefici per tècnic a tota l’amplada.
+- TypeScript i les 12 proves de tipus de materials i càlculs econòmics correctes.

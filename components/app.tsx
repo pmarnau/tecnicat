@@ -648,16 +648,10 @@ export default function App() {
   ];
   const metrics = [
     ["Ingressos previstos", euro(b.expected)],
-    ["Cobrat", euro(b.collected)],
-    ["Pendent", euro(b.outstanding)],
-    [
-      canSeeBalance ? "Benefici actual" : "Recaptació",
-      canSeeBalance
-        ? euro(b.economic)
-        : (b.expected ? Math.round((b.collected / b.expected) * 100) : 0) + "%",
-    ],
+    ["Ingressos reals", euro(b.collected)],
     ...(canSeeBalance ? [
       ["Despeses", euro(b.actual)],
+      ["Benefici", euro(b.economic)],
       ["Benefici per tècnic", perTechnician === null ? "—" : euro(perTechnician), technicians ? `Repartiment entre ${technicians} ${technicians === 1 ? "tècnic" : "tècnics"}` : "Indica el nombre d’entrenadors"],
     ] : []),
   ];
@@ -1265,10 +1259,10 @@ export default function App() {
                 <div className="section-title">
                   <h2>Resum econòmic</h2>
                 </div>
-                <div className={`metric-grid ${canSeeBalance ? "six-metrics" : ""}`} role="region" aria-label="Indicadors econòmics" tabIndex={0}>
+                <div className={`metric-grid ${canSeeBalance ? "six-metrics five-metrics" : ""}`} role="region" aria-label="Indicadors econòmics" tabIndex={0}>
                   {metrics.map(([label, value, note], i) => (
-                    <article className={`metric metric-tone-${i}`} key={label}>
-                      <span className="metric-icon">{[<Wallet size={19}/>,<Check size={19}/>,<RefreshCw size={19}/>,<ChartNoAxesCombined size={19}/>,<Receipt size={19}/>,<Users size={19}/>][i]}</span>
+                    <article className={`metric metric-tone-${canSeeBalance ? [0,1,4,3,5][i] : i}`} key={label}>
+                      <span className="metric-icon">{[<Wallet size={19}/>,<Check size={19}/>,<Receipt size={19}/>,<ChartNoAxesCombined size={19}/>,<Users size={19}/>][i]}</span>
                       <span>{label}</span>
                       <strong>{value}</strong>
                       <small>{note || ""}</small>
