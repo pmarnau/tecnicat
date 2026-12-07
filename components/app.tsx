@@ -27,7 +27,7 @@ import {
 import dynamic from "next/dynamic";
 const BalanceChart=dynamic(()=>import("./balance-chart"),{ssr:false,loading:()=> <p role="status">Carregant el gràfic…</p>});
 import {EventMaterials} from "./event-materials";
-import {MobilePager,useMobileList} from "./mobile-list";
+import {eventYear,eventYears} from "@/lib/event-year";
 import { browserDB, configured } from "@/lib/supabase";
 import {
   euro,
@@ -606,7 +606,7 @@ export default function App() {
   const visibleEvents = events.filter(
     (e) =>
       (season === "todos" || e.date.slice(0,4) === season) &&
-      (year === "todos" || e.date.startsWith(year)) &&
+      (year === "todos" || eventYear(e) === year) &&
       (eventFilter === "todos" ||
         (eventFilter === "archivadas"
           ? e.archived
@@ -868,7 +868,6 @@ export default function App() {
     window.addEventListener('keydown',escape);
     return()=>{document.body.style.overflow=before;window.removeEventListener('keydown',escape);};
   },[mobile,editEvent,payReg,detail,discountReg,deleteReg]);
-  const mobilePayments=useMobileList(rows,`${eventId}:${query}:${filter}:${sort}`);
   if (!ready)
     return (
       <main className="login">
@@ -1276,9 +1275,9 @@ export default function App() {
               <div className="dashboard-heading"><h2>Balanç de les tecnificacions</h2>            <div className="dashboard-year-filter">
               <CalendarDays size={20}/><label>
                 Filtra per any
-                <select value={year} onChange={(e) => setYear(e.target.value)}>
+                <select aria-label="Filtra per any" value={year} onChange={(e) => setYear(e.target.value)}>
                   <option value="todos">Tots els anys</option>
-                  {[...new Set(events.map((e) => e.date.slice(0, 4)))].map(
+                  {eventYears(events).map(
                     (y) => (
                       <option key={y}>{y}</option>
                     ),
@@ -1333,7 +1332,7 @@ export default function App() {
                     </thead>
                     <tbody>
                       {visibleTotals.map((t) => (
-                        <tr key={t.event.id}>
+                        <tr key={t.event.id} className={t.economic < 0 ? "balance-event balance-event-loss" : "balance-event balance-event-profit"}>
                           <td>
                             <button
                               className="text-button"
@@ -1347,8 +1346,8 @@ export default function App() {
                           <td data-label="Participants">{t.count}</td>
                           <td data-label="Ingressos">{euro(t.collected)}</td>
                           <td data-label="Despeses">{euro(t.actual)}</td>
-                          <td data-label="Benefici">{euro(t.economic)}</td>
-                          <td data-label="Benefici per tècnic">{(()=>{const share=benefitPerCoach(t.economic,coachCount(t.event.coaches));return share===null?"—":euro(share);})()}</td>
+                          <td className="balance-event-benefit" data-label="Benefici">{euro(t.economic)}</td>
+                          <td className="balance-event-share" data-label="Benefici per tècnic">{(()=>{const share=benefitPerCoach(t.economic,coachCount(t.event.coaches));return share===null?"—":euro(share);})()}</td>
                           <td data-label="Marge">
                             {t.margin === null
                               ? "—"
@@ -1406,11 +1405,11 @@ export default function App() {
                 </select>
                 {(query || filter !== "todos" || sort !== "arrival") && <button className="secondary" onClick={() => {setSort("arrival");setFilter("todos");setQuery("");}}>Netejar filtres</button>}
                 {admin && (
-                  <button className="secondary" onClick={()=>run(()=>downloadExport(eventId))}>Excel</button>
+                  <button className="secondary desktop-roster-action" onClick={()=>run(()=>downloadExport(eventId))}>Excel</button>
                 )}
                 {cashier && (
                   <button
-                    className="secondary"
+                    className="secondary desktop-roster-action"
                     onClick={() => setReception(!reception)}
                   >
                     {reception ? "Vista completa" : "Mode recepció"}
@@ -1431,7 +1430,7 @@ export default function App() {
                       }{" "}
                       pagades
                     </span>
-                    <span>
+                    <span className="desktop-roster-stat">
                       {
                         visibleRegs.filter(
                           (r) =>
@@ -1441,7 +1440,7 @@ export default function App() {
                       }{" "}
                       pendents
                     </span>
-                    <span>
+                    <span className="desktop-roster-stat">
                       {
                         visibleRegs.filter(
                           (r) =>
@@ -1461,7 +1460,7 @@ export default function App() {
               {tab === "Inscripcions" && (admin || coach) && !reception && !demo ? (
                 <RegistrationRoster eventId={eventId} rows={rows} sort={sort} readOnly={coach} onContextMenu={admin ? openRegistrationMenu : undefined} isAbsent={isAbsent} onAbsent={toggleAbsent} onDetail={(r) => run(() => showDetail(r))} busy={busy} />
               ) : (
-              <div className="payment-list"><MobilePager {...mobilePayments}/><div className="table-scroll payment-table">
+              <div className="payment-list"><div className="table-scroll payment-table">
                 <table>
                   <thead>
                     <tr>
@@ -1480,7 +1479,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    {mobilePayments.items.map((r, i) => (
+                    {rows.map((r, i) => (
                       <tr key={r.id} onContextMenu={e => openRegistrationMenu(e,r)}>
                         <td>
                           <button
@@ -1571,7 +1570,7 @@ export default function App() {
                     inscripcions o canvia la cerca.
                   </p>
                 )}
-              </div><MobilePager {...mobilePayments}/></div>
+              </div></div>
               )}
 
             </section>

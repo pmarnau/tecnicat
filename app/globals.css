@@ -1824,3 +1824,37 @@ details li {
 /* Five economic indicators, matching the same order on desktop and mobile. */
 @media (min-width: 1201px) { .metric-grid.six-metrics.five-metrics { grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible; } }
 @media (max-width: 760px) { .metric-grid.five-metrics .metric:last-child { grid-column:1 / -1; } }
+
+/* Clear dropdown affordances and continuous mobile lists. */
+.mobile-section-picker select,.dashboard-year-filter select {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235367ab' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:44px;
+}
+.dashboard-heading .dashboard-year-filter { display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:12px;padding:12px;background:#f4f6ff;border:1px solid #e0e6f7;max-width:330px; }
+.dashboard-year-filter label { display:grid;gap:6px;min-width:0;white-space:normal; }
+.dashboard-year-filter select { width:100%;min-width:0;min-height:44px;background-color:white;border-color:#d6dff4; }
+@media (max-width:760px) {
+  .table-tools>.desktop-roster-action,.roster-summary>.desktop-roster-stat { display:none; }
+  .dashboard-heading { display:grid;grid-template-columns:minmax(0,1fr);gap:18px; }
+  .dashboard-heading .dashboard-year-filter { width:100%;max-width:none;box-sizing:border-box;padding:14px;gap:14px; }
+  .dashboard-year-filter label { display:grid;grid-template-columns:minmax(0,1fr);gap:7px;font-size:11px;letter-spacing:.02em; }
+  .dashboard-year-filter select { font-size:15px;font-weight:650; }
+  .dashboard-year-filter>svg { align-self:center;width:22px;height:22px; }
+  .dashboard-counts { justify-content:flex-start;margin:14px 0; }
+  .general-balance-dashboard .table-scroll { overflow:visible; }
+  .general-balance-dashboard tbody { display:grid;gap:16px; }
+  .general-balance-dashboard tbody tr.balance-event { margin:0;padding:16px;gap:12px;border:1px solid #dde5f2;border-top:4px solid #7d91d1;background:white;box-shadow:0 4px 14px #25365a08; }
+  .general-balance-dashboard tbody tr.balance-event-loss { border-top-color:#c78d7d; }
+  .general-balance-dashboard tbody tr.balance-event-profit { border-top-color:#85a46b; }
+  .general-balance-dashboard .balance-event td { padding:10px;border:0;border-radius:9px;background:#f5f7fc;min-width:0; }
+  .general-balance-dashboard .balance-event td:first-child { padding:0 0 3px;background:none; }
+  .general-balance-dashboard .balance-event td:first-child button { padding:0;text-align:left;font-size:16px;line-height:1.45;color:#26375b; }
+  .general-balance-dashboard .balance-event td[data-label]::before { font-size:10px;color:#71809a;line-height:1.4;margin-bottom:6px; }
+  .general-balance-dashboard .balance-event td.balance-event-benefit { font-weight:700;color:#3e6141;background:#edf5ee; }
+  .general-balance-dashboard .balance-event-loss td.balance-event-benefit { color:#9c4c3f;background:#fbefeb; }
+  .general-balance-dashboard .balance-event td.balance-event-share { grid-column:1/-1;background:#edf2ff;color:#344d8a;font-size:21px;font-weight:750;text-align:center;padding:13px; }
+  .general-balance-dashboard .balance-event td.balance-event-share::before { text-align:center; }
+  .general-balance-dashboard .balance-event td:last-child { padding:3px 0 0;display:flex;justify-content:space-between;align-items:center;background:none;font-size:12px;color:#71809a; }
+  .general-balance-dashboard .balance-event td:last-child::before { margin:0; }
+}

@@ -246,3 +246,9 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Resum econòmic amb cinc indicadors: ingressos previstos, ingressos reals, despeses, benefici i benefici per tècnic. El benefici continua calculant-se amb els cobraments nets menys les despeses; repartiment segons els entrenadors de la tecnificació.
 - Camp de canvi sense text d’exemple. Cinc targetes en una fila a ordinador; al mòbil, dues columnes i el benefici per tècnic a tota l’amplada.
 - TypeScript i les 12 proves de tipus de materials i càlculs econòmics correctes.
+
+### Llistats i balanç general mòbils — 7/12/2026
+- Pagaments mostra totes les inscripcions filtrades amb desplaçament continu; eliminada la paginació mòbil. Excel, mode recepció i els comptadors de pendents i parcials s’oculten al mòbil i es mantenen a ordinador.
+- Fletxa explícita als desplegables d’apartat i any. Filtre anual alineat amb el dashboard i targetes de tecnificació amb imports agrupats, benefici destacat i quota per tècnic a tota l’amplada.
+- Anys calculats dinàmicament a partir de l’any explícit de l’edició en el nom, amb la data com a alternativa. Això conserva la data desada de l’edició 2025 i permet filtrar-la com a 2025; els nous anys apareixen sense configurar una llista fixa.
+- Prova del filtre amb edicions 2024, 2025, 2026 i dades copiades; TypeScript correcte.
