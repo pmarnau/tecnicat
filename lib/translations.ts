@@ -205,6 +205,7 @@ Horaris|Horarios
 Horaris de la tecnificació|Horarios de la tecnificación
 Identificador automàtic de Google Forms (recomanat)|Identificador automático de Google Forms (recomendado)
 Imatge dels horaris|Imagen de los horarios
+Imatge alternativa (opcional)|Imagen alternativa (opcional)
 Import|Importe
 Import (€)|Importe (€)
 Import a registrar (€)|Importe a registrar (€)
@@ -464,6 +465,7 @@ Detall de la classe|Detalle de la clase
 Buidar la classe|Vaciar la clase
 Sense classe|Sin clase
 Imatge dels horaris|Imagen de los horarios
+Imatge alternativa (opcional)|Imagen alternativa (opcional)
 Hi ha observacions|Hay observaciones
 Inici de la franja|Inicio de la franja
 Final de la franja|Final de la franja
