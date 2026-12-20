@@ -2009,3 +2009,7 @@ details li {
  .metric-grid.six-metrics .metric strong{font-size:22px;letter-spacing:-.6px}
  .dashboard-year-filter select{min-height:44px}
 }
+/* The import card heading is content, never the fixed workspace header. */
+.import-wizard>.import-heading{position:static;z-index:auto;height:auto;min-height:0;padding:0 0 16px;margin:0 0 16px;background:transparent;align-items:center;border-bottom:1px solid #e8ecf3;flex-shrink:0}
+.import-heading>div{min-width:0}.import-heading>.import-symbol{flex:0 0 44px;width:44px;height:44px;padding:10px;border-radius:12px}.import-heading>.import-symbol svg{width:24px;height:24px}
+@media(max-width:760px){.import-heading h2{font-size:17px!important;line-height:1.3}.import-heading p{font-size:12px;line-height:1.4;overflow-wrap:anywhere}.import-wizard>h3{font-size:15px;line-height:1.4;margin:0 0 16px}}
