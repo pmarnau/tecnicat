@@ -225,7 +225,7 @@ test("migración PostgreSQL, RLS, importación, ledger, cierre y anonimización"
       await db.exec("reset role");
       await db.query("insert into expenses(event_id,concept,category,planned_cents,actual_cents,paid_cents,method,date,vendor) values($1,'Despesa de prova','Altres',0,0,0,'cash','2026-12-19','Privat')",[ev]);
       await as(coach);
-      const expenseRows=await db.query("select * from coach_event_expenses($1)",[ev]);
+      const expenseRows=await db.query<Record<string,unknown>>("select * from coach_event_expenses($1)",[ev]);
       assert.equal(expenseRows.rows.length,1);
       assert.deepEqual(Object.keys(expenseRows.rows[0]).sort(),['id','event_id','concept','category','actual_cents'].sort());
       assert.equal((await db.query('select * from expenses where event_id=$1',[ev])).rows.length,0);
