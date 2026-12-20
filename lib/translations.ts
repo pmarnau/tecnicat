@@ -1,5 +1,11 @@
 export type Language='ca'|'es';
 const pairs=`
+Grups per nivell|Grupos por nivel
+Nivells|Niveles
+Sense nivell|Sin nivel
+Nivell per revisar|Nivel por revisar
+Nombre de patinadores|Número de patinadoras
+Encara no hi ha patinadores en aquest grup.|Todavía no hay patinadoras en este grupo.
 Inscripcions|Inscripciones
 Pagaments|Pagos
 Despeses|Gastos

@@ -29,6 +29,7 @@ import {
 import dynamic from "next/dynamic";
 const BalanceChart=dynamic(()=>import("./balance-chart"),{ssr:false,loading:()=> <p role="status">Carregant el gràfic…</p>});
 import {EventMaterials} from "./event-materials";
+import {ParticipantGroups} from "./participant-groups";
 import {participantFields} from "@/lib/participant-fields";
 import {eventYear,eventYears} from "@/lib/event-year";
 import { browserDB, configured } from "@/lib/supabase";
@@ -64,6 +65,7 @@ const sections = [
   ["Pagaments", Wallet],
   ["Despeses", Receipt],
   ["Horaris", Clock],
+  ["Grups", Users],
   ["Info", Info],
   ["Balanç econòmic", ChartNoAxesCombined],
   ["Google i importacions", Cloud],
@@ -947,7 +949,7 @@ export default function App() {
       </main>
     ));
   return localize((
-    <div className={`shell ${reception ? "reception" : ""}`}>
+    <div className={`shell ${reception ? "reception" : ""} ${tab==='Horaris'?'schedule-view':''}`}>
       {mobile&&<button className="mobile-menu-shade" aria-label="Tancar el menú" onClick={()=>setMobile(false)}/>}
       <aside className={mobile ? "open" : ""}>
         <button className="mobile-menu-close secondary" onClick={()=>setMobile(false)}>Tancar menú ×</button>
@@ -1086,7 +1088,7 @@ export default function App() {
           </span>
 
         </header>
-        <main>
+        <main className={tab==='Horaris'?'schedule-workspace':tab==='Grups'?'groups-workspace':undefined}>
           {demo && (
             <div className="notice">
               Vista de prova · Dades fictícies. Els canvis reals encara no es
@@ -1190,7 +1192,7 @@ export default function App() {
             </div>
           )}
           {insideEvent && selected && (
-            <><label className="mobile-section-picker">Apartat de la tecnificació<select aria-label="Apartat de la tecnificació" value={tab} onChange={e=>{setTab(e.target.value);setReception(false);}}>{sections.filter(([name])=>name!=="Tecnificacions"&&name!=="Configuració").filter(([name])=>coach?["Inscripcions","Horaris","Info","Balanç econòmic"].includes(name):admin||!["Despeses","Horaris","Info","Balanç econòmic","Google i importacions"].includes(name)).filter(([name])=>cashier||name!=="Pagaments").map(([name])=><option key={name}>{name}</option>)}</select></label><nav
+            <><label className="mobile-section-picker">Apartat de la tecnificació<select aria-label="Apartat de la tecnificació" value={tab} onChange={e=>{setTab(e.target.value);setReception(false);}}>{sections.filter(([name])=>name!=="Tecnificacions"&&name!=="Configuració").filter(([name])=>coach?["Inscripcions","Horaris","Grups","Info","Balanç econòmic"].includes(name):admin||!["Despeses","Horaris","Grups","Info","Balanç econòmic","Google i importacions"].includes(name)).filter(([name])=>cashier||name!=="Pagaments").map(([name])=><option key={name}>{name}</option>)}</select></label><nav
               className="event-tabs"
               aria-label="Pestanyes de la tecnificació"
             >
@@ -1201,10 +1203,11 @@ export default function App() {
                 )
                 .filter(
                   ([name]) =>
-                    (coach ? ["Inscripcions","Horaris","Info","Balanç econòmic"].includes(name) : admin ||
+                    (coach ? ["Inscripcions","Horaris","Grups","Info","Balanç econòmic"].includes(name) : admin ||
                     ![
                       "Despeses",
                       "Horaris",
+                      "Grups",
                       "Info",
                       "Balanç econòmic",
                       "Google i importacions",
@@ -1812,6 +1815,7 @@ export default function App() {
 
             </>
           )}
+          {selected && tab==="Grups" && (admin||coach) && <ParticipantGroups rows={regs.filter(r=>r.event_id===eventId)}/>}
           {selected && (tab==="Horaris"||tab==="Info") && (admin||coach) && <EventMaterials key={eventId+tab} eventId={eventId} section={tab} admin={admin} demo={demo}/>}
           {selected?.archived && insideEvent && <div className="notice"><strong>Tecnificació arxivada.</strong> Recupera-la des d’«Editar tecnificació» per importar inscripcions i activar les actualitzacions.</div>}
           {tab === "Google i importacions" && admin && (

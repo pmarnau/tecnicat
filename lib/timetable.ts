@@ -69,3 +69,13 @@ export function replaceTimetableLesson(data:Timetable,lesson:TimetableLesson):Ti
  const lessons=data.lessons.filter(l=>l.id!==lesson.id).flatMap(l=>fragments(l,data.slots,data.groups,(s,g)=>!(lesson.slotIds.includes(s)&&lesson.groupIds.includes(g)),used));
  return validateTimetable({...data,lessons:[...lessons,lesson]});
 }
+
+/** Fit a whole day into the available desktop space, keeping short slots readable. */
+export function fitTimetableRows(slots:TimetableSlot[],availableHeight:number){
+ const minimum=22,limit=0.9;
+ if(!slots.length)return {scale:limit,minimum,heights:[] as number[]};
+ const budget=Number.isFinite(availableHeight)?Math.max(0,availableHeight):400;
+ const total=(scale:number)=>slots.reduce((sum,s)=>sum+Math.max(minimum,(minutes(s.end)-minutes(s.start))*scale),0);
+ let low=0,high=limit;for(let i=0;i<32;i++){const middle=(low+high)/2;if(total(middle)<=budget)low=middle;else high=middle;}
+ return {scale:Math.max(low,0.01),minimum,heights:slots.map(s=>Math.max(minimum,(minutes(s.end)-minutes(s.start))*Math.max(low,0.01)))};
+}
