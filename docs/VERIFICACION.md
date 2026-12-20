@@ -283,3 +283,4 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Activitat comuna per fila amb confirmació abans de substituir altres classes i conservació dels fragments de fora del rang.
 - Aplicar/Cancel·lar al principi del formulari amb posició fixa durant l’scroll; capçalera simplificada.
 - 74 proves correctes; TypeScript i compilació de GitHub Pages correctes.
+- Verificació visual publicada: files de 15/30/60 minuts mesuren 30/60/120 píxels. Arrossegament de 30 píxels amplia 30→45 minuts i desplaça les franges següents; l’activitat de fila sencera crea colspan=3; la posició 11→1 recalcula les hores i mou la classe. Aplicar/Cancel·lar visibles amb més de 1500 píxels d’scroll. Les proves de navegador no es desen a l’horari de l’usuari.

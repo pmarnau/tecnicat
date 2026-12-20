@@ -496,6 +496,7 @@ Ja hi ha classes en aquestes caselles. Vols substituir-les per aquesta activitat
 La durada mínima és de 5 minuts.|La duración mínima es de 5 minutos.
 L’horari ha de quedar dins del mateix dia.|El horario debe quedar dentro del mismo día.
 Posició de la franja no vàlida.|Posición de la franja no válida.
+Arrossega el límit inferior de l’hora per canviar la durada.|Arrastra el límite inferior de la hora para cambiar la duración.
 Idioma|Idioma
 Fotocòpia de la fitxa federativa del patinador o patinadora.|Fotocopia de la ficha federativa del patinador o patinadora.
 Pren habitualment algun tipus de medicació o tractament?|¿Toma habitualmente algún tipo de medicación o tratamiento?
