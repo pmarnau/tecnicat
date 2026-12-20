@@ -13,7 +13,7 @@ test('classes conjuntes, fusió vertical, conflictes i substitució',()=>{
  const full=putLesson(d,joint);assert.equal(full.lessons.length,1);
  assert.throws(()=>putLesson(full,lesson('b',['s2'],['g3'])),/Ja hi ha/);
  assert.throws(()=>putLesson(d,lesson('c',['s1','s3'],['g1'])),/consecutius/);
- assert.throws(()=>putLesson(d,lesson('c',['s1'],['g1','g3'])),/consecutius/);
+ assert.deepEqual(putLesson(d,lesson('c',['s1'],['g1','g3'])).lessons[0].groupIds,['g1','g3']);
  assert.throws(()=>putLesson(d,lesson('c',['s1'],['unknown'])),/consecutius/);
  assert.equal(putLesson(full,{...joint,title:'Esmorzar'}).lessons.length,1);
 });
@@ -46,4 +46,23 @@ test('activitat de fila sencera conserva les parts de classes fora de la selecci
  assert.equal(result.lessons.find(l=>l.id==='shared')!.groupIds.length,4);
  const remaining=result.lessons.filter(l=>l.id!=='shared');assert.deepEqual(remaining.flatMap(l=>l.slotIds).sort(),['s1','s3']);
  const partial=replaceTimetableLesson(d,lesson('middle',['s2'],['g2','g3']));assert.equal(partial.lessons.flatMap(l=>l.slotIds.flatMap(s=>l.groupIds.map(g=>s+'|'+g))).length,12);
+});
+
+test('classes with selected non-adjacent groups render as separate spans',async()=>{
+ const {lessonGroupSpan,relocateLesson}=await import('../lib/timetable');
+ const d=createTimetable(5,'09:00','13:00',60),lesson={id:'manual',slotIds:[d.slots[0].id],groupIds:[d.groups[0].id,d.groups[2].id,d.groups[3].id],title:'Pista',trainer:'',room:'',notes:'',color:'blue'};
+ const next=putLesson(d,lesson);
+ assert.equal(lessonGroupSpan(next,lesson,d.groups[0].id),1);assert.equal(lessonGroupSpan(next,lesson,d.groups[2].id),2);assert.equal(lessonGroupSpan(next,lesson,d.groups[3].id),0);
+ const moved=relocateLesson(next,'manual',d.slots[1].id,d.groups[1].id);
+ assert.deepEqual(moved.lessons[0].groupIds,[d.groups[1].id,d.groups[3].id,d.groups[4].id]);
+ assert.equal(next.lessons[0].slotIds[0],d.slots[0].id);
+ const copied=relocateLesson(next,'manual',d.slots[1].id,d.groups[0].id,'copy');assert.equal(copied.lessons.length,2);
+ assert.throws(()=>relocateLesson(next,'manual',d.slots[0].id,d.groups[0].id,'copy'));
+ assert.throws(()=>relocateLesson(next,'manual',d.slots[0].id,d.groups[4].id));
+});
+test('manual group assignment survives timetable operations and group removal',()=>{
+ const id='12345678-1234-1234-1234-123456789012',d={...createTimetable(3,'09:00','12:00',60),assignments:{[id]:'g2'}};
+ assert.deepEqual(validateTimetable(d).assignments,d.assignments);
+ assert.equal(removeTimetableAxis(d,'groups','g2').assignments?.[id],'');
+ assert.throws(()=>validateTimetable({...d,assignments:{[id]:'other'}}));
 });

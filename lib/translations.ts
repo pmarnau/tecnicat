@@ -1,5 +1,18 @@
 export type Language='ca'|'es';
 const pairs=`
+Editar grups|Editar grupos
+Canviar grup|Cambiar grupo
+Carregant els grups…|Cargando los grupos…
+Sense grup|Sin grupo
+Desat|Guardado
+No s’ha desat|No se ha guardado
+Duplicar|Duplicar
+Moure|Mover
+Selecciona on vols duplicar la classe.|Selecciona dónde quieres duplicar la clase.
+Selecciona on vols moure la classe.|Selecciona dónde quieres mover la clase.
+La classe no cap en aquesta posició.|La clase no cabe en esta posición.
+Classe no trobada.|Clase no encontrada.
+
 Grups per nivell|Grupos por nivel
 Nivells|Niveles
 Sense nivell|Sin nivel

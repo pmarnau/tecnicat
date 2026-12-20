@@ -10,3 +10,13 @@ export function groupParticipants(rows:Pick<Reg,'id'|'name'|'modality'|'cancelle
  for(const group of [...result.groups,result.unassigned])group.sort((a,b)=>(a.level??Infinity)-(b.level??Infinity)||names.compare(a.name,b.name));
  return result;
 }
+
+import type {Timetable} from './timetable';
+/** Explicit manual choices take precedence, including an explicit unassigned choice. */
+export function assignedParticipants(rows:Parameters<typeof groupParticipants>[0],data:Timetable){
+ const active=groupParticipants(rows),all=[...active.groups.flat(),...active.unassigned];
+ const groups=data.groups.map(g=>({...g,participants:[] as GroupParticipant[]})),unassigned:GroupParticipant[]=[];
+ for(const person of all){const initial=participantGroupLevels.findIndex(levels=>person.level!==null&&(levels as readonly number[]).includes(person.level));const target=Object.hasOwn(data.assignments||{},person.id)?data.assignments![person.id]:data.groups[initial]?.id;const group=groups.find(g=>g.id===target);if(group)group.participants.push(person);else unassigned.push(person);}
+ return {groups,unassigned};
+}
+export function materializeAssignments(rows:Parameters<typeof groupParticipants>[0],data:Timetable){const result=assignedParticipants(rows,data);return {...data.assignments,...Object.fromEntries([...result.groups.flatMap(g=>g.participants.map(p=>[p.id,g.id])),...result.unassigned.map(p=>[p.id,''])])};}

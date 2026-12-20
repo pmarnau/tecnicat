@@ -23,3 +23,12 @@ test('fits an entire day while retaining readable short slots and duration propo
  assert.ok(fit.heights.reduce((a,b)=>a+b,0)<=350.0001);assert.ok(fit.heights.every(h=>h>=22));assert.ok(fit.heights[7]>fit.heights[2]);assert.ok(fit.scale<=.9);
  assert.deepEqual(fitTimetableRows([],350).heights,[]);
 });
+
+test('manual assignment overrides level and preserves people when a group is removed',async()=>{
+ const {assignedParticipants,materializeAssignments}=await import('../lib/participant-groups');const {createTimetable,removeTimetableAxis}=await import('../lib/timetable');
+ const id='12345678-1234-1234-1234-123456789012',rows=[row(id,'2','Anna')],d=createTimetable(3,'09:00','12:00',60);
+ assert.equal(assignedParticipants(rows,d).groups[0].participants.length,1);
+ const moved={...d,assignments:{[id]:'g3'}};assert.equal(assignedParticipants(rows,moved).groups[2].participants.length,1);
+ const stable={...moved,assignments:materializeAssignments(rows,moved)};assert.equal(assignedParticipants(rows,removeTimetableAxis(stable,'groups','g3')).unassigned.length,1);
+ const five={...d,groups:[...d.groups,{id:'g4',name:'Grup 4'},{id:'g5',name:'Grup 5'}]};assert.equal(assignedParticipants(rows,five).groups.length,5);
+});

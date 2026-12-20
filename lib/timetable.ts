@@ -1,7 +1,7 @@
 export type TimetableGroup={id:string;name:string};
 export type TimetableSlot={id:string;start:string;end:string};
 export type TimetableLesson={id:string;slotIds:string[];groupIds:string[];title:string;trainer:string;room:string;notes:string;color:string};
-export type Timetable={version:1;groups:TimetableGroup[];slots:TimetableSlot[];lessons:TimetableLesson[]};
+export type Timetable={version:1;groups:TimetableGroup[];slots:TimetableSlot[];lessons:TimetableLesson[];assignments?:Record<string,string>};
 export const timetableColors=[{value:'blue',label:'Blau',bg:'#dbeafe',ink:'#173c75'},{value:'violet',label:'Lila',bg:'#ede4ff',ink:'#563082'},{value:'green',label:'Verd',bg:'#dcf1e4',ink:'#215639'},{value:'orange',label:'Taronja',bg:'#ffead2',ink:'#824412'},{value:'pink',label:'Rosa',bg:'#fce0ee',ink:'#842d58'},{value:'yellow',label:'Groc',bg:'#fff3bb',ink:'#695313'},{value:'teal',label:'Turquesa',bg:'#d8f3f0',ink:'#16594f'},{value:'gray',label:'Gris',bg:'#edf0f5',ink:'#42516a'}];
 export function minutes(time:string){if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('Introdueix una hora vàlida.');return Number(time.slice(0,2))*60+Number(time.slice(3));}
 const text=(v:unknown,max:number,required=false)=>{if(typeof v!=='string'||v.length>max||(required&&!v.trim()))throw Error('Revisa els camps de l’horari.');return v.trim();};
@@ -17,12 +17,14 @@ export function validateTimetable(value:unknown):Timetable{
  const occupied=new Set<string>(),lessonIds=new Set<string>();
  const lessons=d.lessons.map(l=>{
   const id=ids(l?.id);if(lessonIds.has(id))throw Error('Hi ha classes duplicades.');lessonIds.add(id);
-  if(!Array.isArray(l.slotIds)||!Array.isArray(l.groupIds)||!l.slotIds.length||!l.groupIds.length||!contiguous(l.slotIds,slots.map(s=>s.id))||!contiguous(l.groupIds,groups.map(g=>g.id)))throw Error('Selecciona franges i grups consecutius.');
+  if(!Array.isArray(l.slotIds)||!Array.isArray(l.groupIds)||!l.slotIds.length||!l.groupIds.length||!contiguous(l.slotIds,slots.map(s=>s.id))||!l.groupIds.every((id,i)=>groups.some(g=>g.id===id)&&(i===0||groups.findIndex(g=>g.id===id)>groups.findIndex(g=>g.id===l.groupIds[i-1]))))throw Error('Selecciona franges i grups consecutius.');
   for(const s of l.slotIds)for(const g of l.groupIds){const k=s+'|'+g;if(occupied.has(k))throw Error('Ja hi ha una classe en una de les caselles seleccionades.');occupied.add(k);}
   if(!timetableColors.some(c=>c.value===l.color))throw Error('Color no vàlid.');
   return {id,slotIds:[...l.slotIds],groupIds:[...l.groupIds],title:text(l.title,160,true),trainer:text(l.trainer,160),room:text(l.room,160),notes:text(l.notes,2000),color:l.color};
  });
- return {version:1,groups,slots,lessons};
+ const assignments:Record<string,string>={};
+ if(d.assignments!==undefined){if(!d.assignments||typeof d.assignments!=='object'||Array.isArray(d.assignments)||Object.keys(d.assignments).length>10000)throw Error('Assignacions de grup no vàlides.');for(const [id,group] of Object.entries(d.assignments)){if(!/^[0-9a-f-]{36}$/i.test(id)||typeof group!=='string'||(group!==''&&!groups.some(g=>g.id===group)))throw Error('Assignació de grup no vàlida.');assignments[id]=group;}}
+ return {version:1,groups,slots,lessons,...(d.assignments!==undefined?{assignments}: {})};
 }
 export function createTimetable(groupCount:number,start:string,end:string,duration:number):Timetable{
  const first=minutes(start),last=minutes(end);if(!Number.isInteger(groupCount)||groupCount<1||groupCount>12||last<=first||!Number.isInteger(duration)||duration<5)throw Error('Revisa els grups, les hores i la durada.');
@@ -32,7 +34,7 @@ export function createTimetable(groupCount:number,start:string,end:string,durati
 }
 export function putLesson(data:Timetable,lesson:TimetableLesson){return validateTimetable({...data,lessons:[...data.lessons.filter(l=>l.id!==lesson.id),lesson]});}
 export function removeTimetableAxis(data:Timetable,axis:'groups'|'slots',id:string):Timetable{
- const field=axis==='groups'?'groupIds':'slotIds';return validateTimetable({...data,[axis]:data[axis].filter(a=>a.id!==id),lessons:data.lessons.map(l=>({...l,[field]:l[field].filter(v=>v!==id)})).filter(l=>l.slotIds.length&&l.groupIds.length)});
+ const field=axis==='groups'?'groupIds':'slotIds';return validateTimetable({...data,...(axis==='groups'&&data.assignments?{assignments:Object.fromEntries(Object.entries(data.assignments).map(([p,g])=>[p,g===id?'':g]))}:{}),[axis]:data[axis].filter(a=>a.id!==id),lessons:data.lessons.map(l=>({...l,[field]:l[field].filter(v=>v!==id)})).filter(l=>l.slotIds.length&&l.groupIds.length)});
 }
 
 export const timetablePixelsPerMinute=2;
@@ -78,4 +80,15 @@ export function fitTimetableRows(slots:TimetableSlot[],availableHeight:number){
  const total=(scale:number)=>slots.reduce((sum,s)=>sum+Math.max(minimum,(minutes(s.end)-minutes(s.start))*scale),0);
  let low=0,high=limit;for(let i=0;i<32;i++){const middle=(low+high)/2;if(total(middle)<=budget)low=middle;else high=middle;}
  return {scale:Math.max(low,0.01),minimum,heights:slots.map(s=>Math.max(minimum,(minutes(s.end)-minutes(s.start))*Math.max(low,0.01)))};
+}
+
+/** Number of adjacent selected columns beginning here; zero means this is inside a span. */
+export function lessonGroupSpan(data:Timetable,lesson:TimetableLesson,groupId:string){const i=data.groups.findIndex(g=>g.id===groupId);if(i<0||!lesson.groupIds.includes(groupId)||(i>0&&lesson.groupIds.includes(data.groups[i-1].id)))return 0;let count=0;for(let j=i;j<data.groups.length&&lesson.groupIds.includes(data.groups[j].id);j++)count++;return count;}
+/** Translate the whole shape; reject occupied destinations rather than silently deleting classes. */
+export function relocateLesson(data:Timetable,id:string,slotId:string,groupId:string,copyId?:string){
+ const lesson=data.lessons.find(l=>l.id===id);if(!lesson)throw Error('Classe no trobada.');
+ const row=data.slots.findIndex(s=>s.id===slotId),column=data.groups.findIndex(g=>g.id===groupId),origin=data.groups.findIndex(g=>g.id===lesson.groupIds[0]);
+ if(row<0||column<0||row+lesson.slotIds.length>data.slots.length)throw Error('La classe no cap en aquesta posició.');
+ const groupIds=lesson.groupIds.map(id=>data.groups[column+data.groups.findIndex(g=>g.id===id)-origin]?.id);if(groupIds.some(id=>!id))throw Error('La classe no cap en aquesta posició.');
+ return putLesson(data,{...lesson,id:copyId||id,slotIds:data.slots.slice(row,row+lesson.slotIds.length).map(s=>s.id),groupIds});
 }
