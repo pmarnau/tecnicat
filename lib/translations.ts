@@ -484,6 +484,18 @@ No es pot afegir una franja després de les 23:59.|No se puede añadir una franj
 Revisa els grups, les hores i la durada.|Revisa los grupos, las horas y la duración.
 L’horari no pot superar les 64 franges.|El horario no puede superar las 64 franjas.
 L’horari ha de tenir entre 1 i 12 grups i entre 1 i 64 franges.|El horario debe tener entre 1 y 12 grupos y entre 1 y 64 franjas.
+Activitat per a tota la fila|Actividad para toda la fila
+Ajustar durada de la franja|Ajustar duración de la franja
+Arrossega per canviar la durada|Arrastra para cambiar la duración
+Posició|Posición
+Moure la franja|Mover la franja
+Moure amunt|Mover arriba
+Moure avall|Mover abajo
+En moure una franja, les hores es recalculen i les classes l’acompanyen.|Al mover una franja, las horas se recalculan y las clases la acompañan.
+Ja hi ha classes en aquestes caselles. Vols substituir-les per aquesta activitat?|Ya hay clases en estas casillas. ¿Quieres sustituirlas por esta actividad?
+La durada mínima és de 5 minuts.|La duración mínima es de 5 minutos.
+L’horari ha de quedar dins del mateix dia.|El horario debe quedar dentro del mismo día.
+Posició de la franja no vàlida.|Posición de la franja no válida.
 Idioma|Idioma
 Fotocòpia de la fitxa federativa del patinador o patinadora.|Fotocopia de la ficha federativa del patinador o patinadora.
 Pren habitualment algun tipus de medicació o tractament?|¿Toma habitualmente algún tipo de medicación o tratamiento?

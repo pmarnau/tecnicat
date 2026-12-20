@@ -34,3 +34,38 @@ export function putLesson(data:Timetable,lesson:TimetableLesson){return validate
 export function removeTimetableAxis(data:Timetable,axis:'groups'|'slots',id:string):Timetable{
  const field=axis==='groups'?'groupIds':'slotIds';return validateTimetable({...data,[axis]:data[axis].filter(a=>a.id!==id),lessons:data.lessons.map(l=>({...l,[field]:l[field].filter(v=>v!==id)})).filter(l=>l.slotIds.length&&l.groupIds.length)});
 }
+
+export const timetablePixelsPerMinute=2;
+export const timetableRowHeight=(slot:TimetableSlot)=>Math.max(30,(minutes(slot.end)-minutes(slot.start))*timetablePixelsPerMinute);
+const clockTime=(n:number)=>{if(!Number.isInteger(n)||n<0||n>1439)throw Error('L’horari ha de quedar dins del mateix dia.');return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
+/** Change one duration, shifting later rows without changing their durations or gaps. */
+export function resizeTimetableSlot(data:Timetable,id:string,duration:number):Timetable{
+ const index=data.slots.findIndex(s=>s.id===id);if(index<0||!Number.isInteger(duration)||duration<5)throw Error('La durada mínima és de 5 minuts.');
+ const old=data.slots[index],delta=duration-(minutes(old.end)-minutes(old.start));
+ return validateTimetable({...data,slots:data.slots.map((s,i)=>i<index?s:i===index?{...s,end:clockTime(minutes(s.end)+delta)}:{...s,start:clockTime(minutes(s.start)+delta),end:clockTime(minutes(s.end)+delta)})});
+}
+function fragments(lesson:TimetableLesson,rows:TimetableSlot[],groups:TimetableGroup[],keep:(s:string,g:string)=>boolean,used:Set<string>):TimetableLesson[]{
+ const pieces:TimetableLesson[]=[];
+ for(const row of rows){
+  if(!lesson.slotIds.includes(row.id))continue;
+  const runs:string[][]=[];let run:string[]=[];
+  for(const g of groups){if(lesson.groupIds.includes(g.id)&&keep(row.id,g.id)){run.push(g.id);}else if(run.length){runs.push(run);run=[];}}if(run.length)runs.push(run);
+  for(const ids of runs){const previous=pieces.find(p=>p.groupIds.join('|')===ids.join('|')&&rows.findIndex(s=>s.id===p.slotIds.at(-1))===rows.indexOf(row)-1);if(previous)previous.slotIds.push(row.id);else pieces.push({...lesson,slotIds:[row.id],groupIds:ids});}
+ }
+ pieces.forEach((p,i)=>{let id=i===0?lesson.id:`${lesson.id.slice(0,50)}-part-${i}`;while(used.has(id))id=id.slice(0,70)+'x';p.id=id;used.add(id);});return pieces;
+}
+/** Move row identities and their classes, then rebuild the chronological clock. */
+export function moveTimetableSlot(data:Timetable,id:string,to:number):Timetable{
+ const from=data.slots.findIndex(s=>s.id===id);if(from<0||!Number.isInteger(to)||to<0||to>=data.slots.length)throw Error('Posició de la franja no vàlida.');if(from===to)return data;
+ const gaps=data.slots.map((s,i)=>i===0?0:minutes(s.start)-minutes(data.slots[i-1].end));
+ const ordered=[...data.slots],moving=ordered.splice(from,1)[0];ordered.splice(to,0,moving);
+ let cursor=minutes(data.slots[0].start);const slots=ordered.map((s,i)=>{cursor+=gaps[i];const duration=minutes(s.end)-minutes(s.start),next={...s,start:clockTime(cursor),end:clockTime(cursor+duration)};cursor+=duration;return next;});
+ const used=new Set<string>(),lessons=data.lessons.flatMap(l=>fragments(l,slots,data.groups,()=>true,used));
+ return validateTimetable({...data,slots,lessons});
+}
+/** Apply a shared activity, retaining all parts of other classes outside its rectangle. */
+export function replaceTimetableLesson(data:Timetable,lesson:TimetableLesson):Timetable{
+ validateTimetable({...data,lessons:[lesson]});const used=new Set<string>([lesson.id]);
+ const lessons=data.lessons.filter(l=>l.id!==lesson.id).flatMap(l=>fragments(l,data.slots,data.groups,(s,g)=>!(lesson.slotIds.includes(s)&&lesson.groupIds.includes(g)),used));
+ return validateTimetable({...data,lessons:[...lessons,lesson]});
+}

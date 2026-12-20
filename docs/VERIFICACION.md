@@ -275,3 +275,11 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - 71 comprovacions locals correctes, inclosos conflictes de caselles, hores invàlides, revocació d’accés i intents d’escriptura d’entrenadors. TypeScript i exportació estàtica correctes.
 - Comprovació remota en una tecnificació temporal: creació, classe comuna de quatre grups, classe de dues franges amb notes i espai, desament i recuperació, canvi d’hora a 08:45. Vista mòbil a 368 px sense desplaçament horitzontal i formulari complet dins la pantalla.
 - SQL/RLS remot: entrenador assignat pot llegir; RPC i escriptura directa denegats; en retirar l’assignació deixa de poder llegir. Prova dins una transacció revertida.
+
+
+## Franges proporcionals i accions directes
+- Alçada segons minuts; control amb captura del punter, tacte i fletxes de teclat per ajustar durada en salts de 5 minuts. Les franges posteriors conserven durada i pauses.
+- Reordenació amb posició, amunt i avall. Les classes segueixen les seves franges; les fusions que deixen de ser consecutives es divideixen sense perdre caselles.
+- Activitat comuna per fila amb confirmació abans de substituir altres classes i conservació dels fragments de fora del rang.
+- Aplicar/Cancel·lar al principi del formulari amb posició fixa durant l’scroll; capçalera simplificada.
+- 74 proves correctes; TypeScript i compilació de GitHub Pages correctes.
