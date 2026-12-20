@@ -1,5 +1,11 @@
 export type Language='ca'|'es';
 const pairs=`
+HORARI|HORARIO
+Zoom de l’horari|Zoom del horario
+Reduir l’horari|Reducir el horario
+Ampliar l’horari|Ampliar el horario
+Ajustar l’horari a la pantalla|Ajustar el horario a la pantalla
+
 Editar grups|Editar grupos
 Canviar grup|Cambiar grupo
 Carregant els grups…|Cargando los grupos…
