@@ -467,6 +467,8 @@ Sense classe|Sin clase
 Imatge dels horaris|Imagen de los horarios
 Imatge alternativa (opcional)|Imagen alternativa (opcional)
 Hi ha observacions|Hay observaciones
+Observacions|Observaciones
+Horari de classes per grup i franja horària|Horario de clases por grupo y franja horaria
 Inici de la franja|Inicio de la franja
 Final de la franja|Final de la franja
 Recarregar horari|Recargar horario

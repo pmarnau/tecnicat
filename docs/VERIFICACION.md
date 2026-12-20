@@ -273,3 +273,5 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Vista mòbil per grup, sense paginació ni desplaçament horitzontal; entrenadors assignats només consulten. Es manté la pujada d’imatges anterior.
 - Desament explícit amb control de versió, consulta protegida per RLS, relectura i notificacions en temps real.
 - 71 comprovacions locals correctes, inclosos conflictes de caselles, hores invàlides, revocació d’accés i intents d’escriptura d’entrenadors. TypeScript i exportació estàtica correctes.
+- Comprovació remota en una tecnificació temporal: creació, classe comuna de quatre grups, classe de dues franges amb notes i espai, desament i recuperació, canvi d’hora a 08:45. Vista mòbil a 368 px sense desplaçament horitzontal i formulari complet dins la pantalla.
+- SQL/RLS remot: entrenador assignat pot llegir; RPC i escriptura directa denegats; en retirar l’assignació deixa de poder llegir. Prova dins una transacció revertida.
