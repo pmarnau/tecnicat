@@ -29,6 +29,7 @@ import {
 import dynamic from "next/dynamic";
 const BalanceChart=dynamic(()=>import("./balance-chart"),{ssr:false,loading:()=> <p role="status">Carregant el gràfic…</p>});
 import {EventMaterials} from "./event-materials";
+import {CoachExpenses} from "./coach-expenses";
 import {ParticipantGroups} from "./participant-groups";
 import {participantFields} from "@/lib/participant-fields";
 import {eventYear,eventYears} from "@/lib/event-year";
@@ -378,7 +379,9 @@ export default function App() {
           .range(a, b),
       ),
       allRows((a, b) =>
-        db
+        member.role === "coach"
+          ? db.rpc("coach_event_expenses", {p_event:eventId}).range(a,b)
+          : db
           .from("expenses")
           .select("*")
           .eq("event_id", eventId)
@@ -406,7 +409,7 @@ export default function App() {
     setArrivalOrder(Object.fromEntries(((results[7] as any).data || []).map((r:any) => [r.id,r])));
     setRegs(results[0] as Reg[]);
     setPayments(results[1] as Pay[]);
-    setExpenses(results[2] as Expense[]);
+    setExpenses(member.role === "coach" ? (results[2] as Expense[]).map(e=>({...e,planned_cents:e.actual_cents,paid_cents:0,method:"",date:"",vendor:""})) : results[2] as Expense[]);
     setAttendance(results[3] as Attendance[]);
     const l = (results[4] as any).data?.[0];
     setLink(l || null);
@@ -1784,7 +1787,7 @@ export default function App() {
           {selected && tab === "Balanç econòmic" && coach && <><section className="panel">
             <h2>Detall del balanç</h2>
             <dl className="finance-readonly">{balanceDetails.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          </section><CashChange event={selected} balance={b} count={technicians} readOnly onSaved={async()=>{}}/></>}
+          </section><CoachExpenses expenses={expenses.filter(e=>e.event_id===eventId)}/><CashChange event={selected} balance={b} count={technicians} readOnly onSaved={async()=>{}}/></>}
           {selected && tab === "Balanç econòmic" && admin && (
             <>
               <div className="two-columns balance-panels">

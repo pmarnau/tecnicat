@@ -1,5 +1,6 @@
 export type Language='ca'|'es';
 const pairs=`
+Encara no hi ha despeses registrades.|Todavía no hay gastos registrados.
 HORARI|HORARIO
 Zoom de l’horari|Zoom del horario
 Reduir l’horari|Reducir el horario

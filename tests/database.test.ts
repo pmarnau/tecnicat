@@ -222,6 +222,16 @@ test("migración PostgreSQL, RLS, importación, ledger, cierre y anonimización"
   await t.test(
     "entrenador assignat consulta totes les dades i el balanç sense poder escriure",
     async () => {
+      await db.exec("reset role");
+      await db.query("insert into expenses(event_id,concept,category,planned_cents,actual_cents,paid_cents,method,date,vendor) values($1,'Despesa de prova','Altres',0,0,0,'cash','2026-12-19','Privat')",[ev]);
+      await as(coach);
+      const expenseRows=await db.query("select * from coach_event_expenses($1)",[ev]);
+      assert.equal(expenseRows.rows.length,1);
+      assert.deepEqual(Object.keys(expenseRows.rows[0]).sort(),['id','event_id','concept','category','actual_cents'].sort());
+      assert.equal((await db.query('select * from expenses where event_id=$1',[ev])).rows.length,0);
+      assert.equal((await db.query("update expenses set concept='No' where event_id=$1 returning id",[ev])).rows.length,0);
+      await assert.rejects(db.query("insert into expenses(event_id,concept,category,planned_cents,actual_cents,paid_cents,method,date) values($1,'No','Altres',0,0,0,'cash','2026-12-19')",[ev]),/policy|permission/);
+      await db.exec('reset role');await db.query("delete from expenses where event_id=$1 and concept='Despesa de prova'",[ev]);
       await as(coach);
       assert.equal(
         (await db.query("select * from registrations")).rows.length,
@@ -253,9 +263,11 @@ test("migración PostgreSQL, RLS, importación, ledger, cierre y anonimización"
       assert.equal((await db.query('select * from coach_registration_data($1)',[ev])).rows.length,0);
       assert.equal((await db.query('select * from participant_roster($1)',[ev])).rows.length,0);
       await assert.rejects(db.query('select coach_event_balance($1)',[ev]),/denegat/);
+      await assert.rejects(db.query('select * from coach_event_expenses($1)',[ev]),/denegat/);
       await as(outsider);
       assert.equal((await db.query('select * from coach_registration_data($1)',[ev])).rows.length,0);
       await assert.rejects(db.query('select coach_event_balance($1)',[ev]),/denegat/);
+      await assert.rejects(db.query('select * from coach_event_expenses($1)',[ev]),/denegat/);
       await as(uid);
       await db.query('insert into event_staff values($1,$2)',[ev,coach]);
     },
@@ -334,6 +346,7 @@ test("migración PostgreSQL, RLS, importación, ledger, cierre y anonimización"
     assert.equal((await db.query<{email:string|null}>("select resolve_coach_username('test.coach') as email")).rows[0].email,null);
     await as(user);assert.equal((await db.query('select * from events')).rows.length,0);
     await assert.rejects(db.query('select coach_event_balance($1)',[ev]),/denegat/);
+      await assert.rejects(db.query('select * from coach_event_expenses($1)',[ev]),/denegat/);
     await as(uid);
   });
   await t.test('canvi inicial: propietaris, suma exacta, concurrència i permisos',async()=>{
