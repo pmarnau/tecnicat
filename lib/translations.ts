@@ -400,6 +400,86 @@ tècnics|técnicos
 Últim intent:|Último intento:
 Última importació:|Última importación:
 Últims canvis|Últimos cambios
+Horari de classes|Horario de clases
+Horari editable|Horario editable
+PLANIFICA LA TECNIFICACIÓ|PLANIFICA LA TECNIFICACIÓN
+Grups i franges|Grupos y franjas
+Grups i franges horàries|Grupos y franjas horarias
+Editar franja horària|Editar franja horaria
+Crear horari|Crear horario
+Crear la graella|Crear la cuadrícula
+Desa l’horari|Guarda el horario
+Desfer|Deshacer
+Desfer l’últim canvi|Deshacer el último cambio
+Horari desat. Els entrenadors assignats ja el poden consultar.|Horario guardado. Los entrenadores asignados ya pueden consultarlo.
+Carregant l’horari…|Cargando el horario…
+Encara no s’ha creat l’horari.|Todavía no se ha creado el horario.
+Organitza el dia, classe a classe|Organiza el día, clase a clase
+Franges a l’esquerra, grups a dalt i una casella per a cada classe.|Franjas a la izquierda, grupos arriba y una casilla para cada clase.
+Toca una casella per afegir o editar una classe.|Toca una casilla para añadir o editar una clase.
+Canvis sense desar|Cambios sin guardar
+Veure el grup|Ver el grupo
+Grup|Grupo
+grup|grupo
+grups|grupos
+franja|franja
+franges|franjas
+Grups|Grupos
+Nom del grup|Nombre del grupo
+Afegir grup|Añadir grupo
+Eliminar grup|Eliminar grupo
+Editar grup|Editar grupo
+Editar franja|Editar franja
+Eliminar franja|Eliminar franja
+Afegir franja|Añadir franja
+Franges horàries|Franjas horarias
+Nombre de grups|Número de grupos
+Durada inicial de cada franja|Duración inicial de cada franja
+Després podràs canviar cada franja i el nom dels grups.|Después podrás cambiar cada franja y el nombre de los grupos.
+Classe o activitat|Clase o actividad
+Pista, flexibilitat, esmorzar…|Pista, flexibilidad, desayuno…
+Nom de l’entrenador/a|Nombre del entrenador/a
+Entrenador/a|Entrenador/a
+Espai|Espacio
+Pista, gimnàs, sala…|Pista, gimnasio, sala…
+Franges i grups|Franjas y grupos
+Des de la franja|Desde la franja
+Fins a la franja|Hasta la franja
+Des del grup|Desde el grupo
+Fins al grup|Hasta el grupo
+Tots els grups|Todos los grupos
+Color de la classe|Color de la clase
+Blau|Azul
+Lila|Lila
+Verd|Verde
+Taronja|Naranja
+Rosa|Rosa
+Groc|Amarillo
+Turquesa|Turquesa
+Gris|Gris
+Aplicar|Aplicar
+Afegir classe|Añadir clase
+Editar classe|Editar clase
+Detall de la classe|Detalle de la clase
+Buidar la classe|Vaciar la clase
+Sense classe|Sin clase
+Imatge dels horaris|Imagen de los horarios
+Hi ha observacions|Hay observaciones
+Inici de la franja|Inicio de la franja
+Final de la franja|Final de la franja
+Recarregar horari|Recargar horario
+Es perdran els canvis sense desar. Vols recarregar l’horari?|Se perderán los cambios sin guardar. ¿Quieres recargar el horario?
+S’eliminaran les classes que només pertanyin a aquest grup o franja. Vols continuar?|Se eliminarán las clases que solo pertenezcan a este grupo o franja. ¿Quieres continuar?
+Introdueix una hora vàlida.|Introduce una hora válida.
+Revisa els camps de l’horari.|Revisa los campos del horario.
+Les franges han d’estar ordenades i no es poden solapar.|Las franjas deben estar ordenadas y no pueden solaparse.
+Selecciona franges i grups consecutius.|Selecciona franjas y grupos consecutivos.
+Ja hi ha una classe en una de les caselles seleccionades.|Ya hay una clase en una de las casillas seleccionadas.
+L’horari ha canviat en un altre dispositiu. Recarrega’l abans de desar.|El horario ha cambiado en otro dispositivo. Recárgalo antes de guardar.
+No es pot afegir una franja després de les 23:59.|No se puede añadir una franja después de las 23:59.
+Revisa els grups, les hores i la durada.|Revisa los grupos, las horas y la duración.
+L’horari no pot superar les 64 franges.|El horario no puede superar las 64 franjas.
+L’horari ha de tenir entre 1 i 12 grups i entre 1 i 64 franges.|El horario debe tener entre 1 y 12 grupos y entre 1 y 64 franjas.
 Idioma|Idioma
 Fotocòpia de la fitxa federativa del patinador o patinadora.|Fotocopia de la ficha federativa del patinador o patinadora.
 Pren habitualment algun tipus de medicació o tractament?|¿Toma habitualmente algún tipo de medicación o tratamiento?

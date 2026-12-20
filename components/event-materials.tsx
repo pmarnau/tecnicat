@@ -5,6 +5,7 @@ import {apiFetch as fetch,appPath,apiBase,connectGoogle,downloadExport} from '@/
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {ImagePlus,FileText,ExternalLink,Upload,Link as LinkIcon} from 'lucide-react';
 import {PdfPreview} from './pdf-preview';
+import {TimetableEditor} from './timetable-editor';
 import {browserDB} from '@/lib/supabase';
 type Material={scheduleUrl?:string;infoUrl?:string;link:string;scheduleName:string;infoName:string;hasSchedule:boolean;hasInfo:boolean;updatedAt:string};
 const empty:Material={link:'',scheduleName:'',infoName:'',hasSchedule:false,hasInfo:false,updatedAt:''};
@@ -25,10 +26,10 @@ export function EventMaterials({eventId,section,admin,demo}:{eventId:string;sect
  const uploader=(kind:'schedule'|'info')=><label className="material-upload"><Upload size={20}/><span>{busy?'Pujant…':kind==='schedule'?(data.hasSchedule?'Canviar la imatge':'Pujar la imatge dels horaris'):(data.hasInfo?'Canviar el PDF':'Pujar el PDF d’informació')}<small>{kind==='schedule'?'JPG, PNG o WebP':'PDF'}</small></span><input aria-label={kind==='schedule'?'Imatge dels horaris':'PDF d’informació'} type="file" accept={kind==='schedule'?'image/jpeg,image/png,image/webp':'application/pdf'} disabled={busy||loading} onChange={e=>{const file=e.target.files?.[0];if(file)void save(kind,file);e.target.value='';}}/></label>;
  return localize(<div className="event-materials">
  {error&&<p role="alert" className="error">{error}</p>}{message&&<p role="status" className="success">{message}</p>}
- {section==='Horaris'?<section className="panel material-panel"><h2><ImagePlus size={21}/>Horaris</h2>
+ {section==='Horaris'?<><TimetableEditor eventId={eventId} admin={admin} demo={demo}/><section className="panel material-panel"><h2><ImagePlus size={21}/>Imatge dels horaris</h2>
  {loading?<p role="status">Carregant els horaris…</p>:data.hasSchedule?<><a className="schedule-image" href={fileUrl('schedule')} target="_blank" rel="noopener noreferrer"><img src={fileUrl('schedule')} alt="Horaris de la tecnificació"/></a><a className="button secondary" href={fileUrl('schedule')} target="_blank" rel="noopener noreferrer">Obrir la imatge<ExternalLink size={16}/></a></>:<div className="material-empty"><ImagePlus size={32}/><p>Encara no s’han publicat els horaris.</p></div>}
  {admin&&uploader('schedule')}
- </section>:<>
+ </section></>:<>
  <section className="panel material-panel"><h2><LinkIcon size={21}/>Linktree</h2>
  {admin?<form onSubmit={e=>{e.preventDefault();void save('link');}}><label>Enllaç d’informació<input type="url" maxLength={2000} placeholder="https://linktr.ee/…" value={link} disabled={busy||loading} onChange={e=>{dirty.current=true;setLink(e.target.value);}}/></label><div className="actions"><button disabled={busy||loading}>{busy?'Desant…':'Desa l’enllaç'}</button>{data.link&&<a className="button secondary" href={data.link} target="_blank" rel="noopener noreferrer">Obrir Linktree<ExternalLink size={16}/></a>}</div></form>:loading?<p role="status">Carregant la informació…</p>:data.link?<a className="button secondary material-link" href={data.link} target="_blank" rel="noopener noreferrer">Obrir Linktree<ExternalLink size={16}/></a>:<p>Encara no hi ha cap enllaç publicat.</p>}
  </section>

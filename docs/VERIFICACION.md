@@ -266,3 +266,10 @@ Configuracio: quatre accions de permisos en un mateix grup, historial plegat amb
 - Localització de la presentació React (textos, etiquetes, accessibilitat, placeholders, estats i dates), sense modificar els valors de formulari, identificadors ni dades desades. Els noms i les respostes personals es conserven. Els desplegables mantenen els valors originals en canviar idioma.
 - Perfil d’entrenador amb el nom i cognoms introduïts a la invitació. Noms existents recuperats dels perfils de l’equip; metadades de nom només per presentar el perfil, mai per decidir permisos.
 - TypeScript, compilació estàtica i proves de traducció, canvi de tornada al català, dades personals, valors de formulari i handlers correctes.
+
+
+## Editor de classes a Horaris
+- Graella amb grups i franges editables, classes amb entrenador, espai, notes i colors. Classes comunes amb fusió horitzontal i vertical.
+- Vista mòbil per grup, sense paginació ni desplaçament horitzontal; entrenadors assignats només consulten. Es manté la pujada d’imatges anterior.
+- Desament explícit amb control de versió, consulta protegida per RLS, relectura i notificacions en temps real.
+- 71 comprovacions locals correctes, inclosos conflictes de caselles, hores invàlides, revocació d’accés i intents d’escriptura d’entrenadors. TypeScript i exportació estàtica correctes.

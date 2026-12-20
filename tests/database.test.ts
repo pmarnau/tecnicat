@@ -70,6 +70,20 @@ test("migración PostgreSQL, RLS, importación, ledger, cierre y anonimización"
       await db.exec('reset role;set role service_role');await rejects("select coach_link_entry($1)",[hash],/anul·lat/);
     }finally{await db.exec('rollback;reset role');await as(uid);}
   });
+  await t.test("horari editable: permisos, conflictes de versió i revocació",async()=>{
+    const content=JSON.stringify({version:1,groups:[{id:'g1',name:'Grup 1'}],slots:[{id:'s1',start:'09:00',end:'10:00'}],lessons:[]});
+    assert.equal((await db.query<any>("select save_event_timetable($1,$2::jsonb,0) as version",[ev,content])).rows[0].version,1);
+    await assert.rejects(db.query("select save_event_timetable($1,$2::jsonb,0)",[ev,content]),/altre dispositiu/);
+    assert.equal((await db.query<any>("select save_event_timetable($1,$2::jsonb,1) as version",[ev,content])).rows[0].version,2);
+    await as(coach);assert.equal((await db.query("select * from event_timetables")).rows.length,1);
+    await assert.rejects(db.query("select save_event_timetable($1,$2::jsonb,2)",[ev,content]),/Accés denegat/);
+    assert.equal((await db.query("update event_timetables set revision=999 returning *")).rows.length,0);
+    await as(outsider);assert.equal((await db.query("select * from event_timetables")).rows.length,0);
+    await assert.rejects(db.query("insert into event_timetables(event_id,content) values($1,$2::jsonb)",[ev,content]),/row-level security/);
+    await as(uid);await db.query("select save_coach_events($1,'{}'::uuid[])",[coach]);
+    await as(coach);assert.equal((await db.query("select * from event_timetables")).rows.length,0);
+    await as(uid);await db.query("select save_coach_events($1,array[$2::uuid])",[coach,ev]);
+  });
   await t.test("horaris i informació: administrador edita, només entrenador assignat consulta",async()=>{
     const path=org+'/'+ev+'/schedule/prova.png';
     await db.query("select save_event_material($1,'link','https://linktr.ee/prova','')",[ev]);
