@@ -1818,7 +1818,7 @@ export default function App() {
 
             </>
           )}
-          {selected && tab==="Grups" && (admin||coach) && <ParticipantGroups key={eventId} eventId={eventId} admin={admin} demo={demo} rows={regs.filter(r=>r.event_id===eventId)}/>}
+          {selected && tab==="Grups" && (admin||coach) && <ParticipantGroups key={eventId} eventId={eventId} admin={admin} demo={demo} rows={regs.filter(r=>r.event_id===eventId&&!isAbsent(r.id))}/>}
           {selected && (tab==="Horaris"||tab==="Info") && (admin||coach) && <EventMaterials key={eventId+tab} eventId={eventId} section={tab} admin={admin} demo={demo}/>}
           {selected?.archived && insideEvent && <div className="notice"><strong>Tecnificació arxivada.</strong> Recupera-la des d’«Editar tecnificació» per importar inscripcions i activar les actualitzacions.</div>}
           {tab === "Google i importacions" && admin && (
